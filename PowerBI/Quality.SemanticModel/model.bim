@@ -1,0 +1,1000 @@
+{
+  "name": "Quality",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Settings",
+        "columns": [
+          {
+            "name": "SettingID",
+            "sourceColumn": "SettingID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReviewDate",
+            "sourceColumn": "ReviewDate",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Settings",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    base = Table.TransformColumnTypes(ReadRegister(\"Settings\", {\"SettingID\", \"ReviewDate\"}), {{\"SettingID\", type text}, {\"ReviewDate\", type date}}, \"en-US\")",
+                "in",
+                "    base"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Review day",
+            "expression": "MAX('Settings'[ReviewDate])",
+            "formatString": "yyyy-MM-dd"
+          }
+        ]
+      },
+      {
+        "name": "People",
+        "columns": [
+          {
+            "name": "PersonID",
+            "sourceColumn": "PersonID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FullName",
+            "sourceColumn": "FullName",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Team",
+            "sourceColumn": "Team",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "JobTitle",
+            "sourceColumn": "JobTitle",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "People",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    base = Table.TransformColumnTypes(ReadRegister(\"People\", {\"PersonID\", \"FullName\", \"Team\", \"JobTitle\"}), {{\"PersonID\", type text}, {\"FullName\", type text}, {\"Team\", type text}, {\"JobTitle\", type text}}, \"en-US\")",
+                "in",
+                "    base"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Notices",
+        "columns": [
+          {
+            "name": "RecallID",
+            "sourceColumn": "RecallID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IssueDate",
+            "sourceColumn": "IssueDate",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Brand",
+            "sourceColumn": "Brand",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Models",
+            "sourceColumn": "Models",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "USUnits",
+            "sourceColumn": "USUnits",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Reports",
+            "sourceColumn": "Reports",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Signal",
+            "sourceColumn": "Signal",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EvidenceNote",
+            "sourceColumn": "EvidenceNote",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RelatedID",
+            "sourceColumn": "RelatedID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SourceURL",
+            "sourceColumn": "SourceURL",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "dataCategory": "WebUrl"
+          },
+          {
+            "name": "Market",
+            "sourceColumn": "Market",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Notices",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    base = Table.TransformColumnTypes(ReadRegister(\"Notices\", {\"RecallID\", \"IssueDate\", \"Brand\", \"Models\", \"USUnits\", \"Reports\", \"Signal\", \"EvidenceNote\", \"RelatedID\", \"SourceURL\", \"Market\"}), {{\"RecallID\", type text}, {\"IssueDate\", type date}, {\"Brand\", type text}, {\"Models\", type text}, {\"USUnits\", Int64.Type}, {\"Reports\", Int64.Type}, {\"Signal\", type text}, {\"EvidenceNote\", type text}, {\"RelatedID\", type text}, {\"SourceURL\", type text}, {\"Market\", type text}}, \"en-US\")",
+                "in",
+                "    base"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Selected notices",
+            "expression": "COUNTROWS('Notices') + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Expansions",
+            "expression": "COUNTROWS(FILTER('Notices', NOT ISBLANK('Notices'[RelatedID]))) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Brands",
+            "expression": "DISTINCTCOUNT('Notices'[Brand]) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "US notices",
+            "expression": "COUNTROWS(FILTER('Notices', 'Notices'[Market] = \"US\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Japan disclosures",
+            "expression": "COUNTROWS(FILTER('Notices', 'Notices'[Market] = \"JP\" )) + 0",
+            "formatString": "0"
+          }
+        ]
+      },
+      {
+        "name": "Audits",
+        "columns": [
+          {
+            "name": "AuditID",
+            "sourceColumn": "AuditID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Title",
+            "sourceColumn": "Title",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Area",
+            "sourceColumn": "Area",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AuditorID",
+            "sourceColumn": "AuditorID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AuditDate",
+            "sourceColumn": "AuditDate",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Criteria",
+            "sourceColumn": "Criteria",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Scope",
+            "sourceColumn": "Scope",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stage",
+            "sourceColumn": "Stage",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Audits",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    base = Table.TransformColumnTypes(ReadRegister(\"Audits\", {\"AuditID\", \"Title\", \"Area\", \"AuditorID\", \"AuditDate\", \"Criteria\", \"Scope\", \"Stage\"}), {{\"AuditID\", type text}, {\"Title\", type text}, {\"Area\", type text}, {\"AuditorID\", type text}, {\"AuditDate\", type date}, {\"Criteria\", type text}, {\"Scope\", type text}, {\"Stage\", type text}}, \"en-US\")",
+                "in",
+                "    base"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Audit count",
+            "expression": "COUNTROWS('Audits') + 0",
+            "formatString": "0"
+          }
+        ]
+      },
+      {
+        "name": "Findings",
+        "columns": [
+          {
+            "name": "FindingID",
+            "sourceColumn": "FindingID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AuditID",
+            "sourceColumn": "AuditID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RecallID",
+            "sourceColumn": "RecallID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Summary",
+            "sourceColumn": "Summary",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Requirement",
+            "sourceColumn": "Requirement",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Evidence",
+            "sourceColumn": "Evidence",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Severity",
+            "sourceColumn": "Severity",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OwnerID",
+            "sourceColumn": "OwnerID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FoundOn",
+            "sourceColumn": "FoundOn",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Containment",
+            "sourceColumn": "Containment",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cause state",
+            "sourceColumn": "Cause state",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Finding state",
+            "sourceColumn": "Finding state",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Findings",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    base = Table.TransformColumnTypes(ReadRegister(\"Findings\", {\"FindingID\", \"AuditID\", \"RecallID\", \"Summary\", \"Requirement\", \"Evidence\", \"Severity\", \"OwnerID\", \"FoundOn\", \"Containment\"}), {{\"FindingID\", type text}, {\"AuditID\", type text}, {\"RecallID\", type text}, {\"Summary\", type text}, {\"Requirement\", type text}, {\"Evidence\", type text}, {\"Severity\", type text}, {\"OwnerID\", type text}, {\"FoundOn\", type date}, {\"Containment\", type text}}, \"en-US\"),",
+                "    actions = Table.Buffer(Table.TransformColumnTypes(ReadRegister(\"Actions\", {\"ActionID\", \"FindingID\", \"Kind\", \"OwnerID\", \"Task\", \"AssignedOn\", \"TargetDate\", \"Stage\", \"CompletedOn\", \"Evidence\", \"ReviewerID\", \"VerifiedOn\", \"Effectiveness\"}), {{\"ActionID\", type text}, {\"FindingID\", type text}, {\"Kind\", type text}, {\"OwnerID\", type text}, {\"Task\", type text}, {\"AssignedOn\", type date}, {\"TargetDate\", type date}, {\"Stage\", type text}, {\"CompletedOn\", type date}, {\"Evidence\", type text}, {\"ReviewerID\", type text}, {\"VerifiedOn\", type date}, {\"Effectiveness\", type text}}, \"en-US\")),",
+                "    causes = Table.Buffer(Table.TransformColumnTypes(ReadRegister(\"Investigations\", {\"InvestigationID\", \"FindingID\", \"AnalystID\", \"InvestigatedOn\", \"Why1\", \"Why2\", \"Why3\", \"Why4\", \"Why5\", \"Cause\", \"Proof\", \"Conclusion\"}), {{\"InvestigationID\", type text}, {\"FindingID\", type text}, {\"AnalystID\", type text}, {\"InvestigatedOn\", type date}, {\"Why1\", type text}, {\"Why2\", type text}, {\"Why3\", type text}, {\"Why4\", type text}, {\"Why5\", type text}, {\"Cause\", type text}, {\"Proof\", type text}, {\"Conclusion\", type text}}, \"en-US\")),",
+                "    joinCauses = Table.NestedJoin(base, {\"FindingID\"}, causes, {\"FindingID\"}, \"rc\", JoinKind.LeftOuter),",
+                "    causeState = Table.AddColumn(joinCauses, \"Cause state\", each if Table.IsEmpty([rc]) then \"Missing\" else [rc]{0}[Conclusion], type text),",
+                "    joinTasks = Table.NestedJoin(causeState, {\"FindingID\"}, actions, {\"FindingID\"}, \"tasks\", JoinKind.LeftOuter),",
+                "    result = Table.AddColumn(joinTasks, \"Finding state\", each if [Cause state] = \"Confirmed\" and List.Contains([tasks][Kind], \"Corrective\") and List.AllTrue(List.Transform([tasks][Stage], (v) => v = \"Verified\")) then \"Closed\" else \"Open\", type text)",
+                "in",
+                "    Table.RemoveColumns(result, {\"rc\", \"tasks\"})"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Open findings",
+            "expression": "COUNTROWS(FILTER('Findings',  'Findings'[Finding state] = \"Open\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Cause pending",
+            "expression": "COUNTROWS(FILTER('Findings',  'Findings'[Cause state] <> \"Confirmed\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Total findings",
+            "expression": "COUNTROWS('Findings') + 0",
+            "formatString": "0"
+          }
+        ]
+      },
+      {
+        "name": "Investigations",
+        "columns": [
+          {
+            "name": "InvestigationID",
+            "sourceColumn": "InvestigationID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FindingID",
+            "sourceColumn": "FindingID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AnalystID",
+            "sourceColumn": "AnalystID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "InvestigatedOn",
+            "sourceColumn": "InvestigatedOn",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Why1",
+            "sourceColumn": "Why1",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Why2",
+            "sourceColumn": "Why2",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Why3",
+            "sourceColumn": "Why3",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Why4",
+            "sourceColumn": "Why4",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Why5",
+            "sourceColumn": "Why5",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cause",
+            "sourceColumn": "Cause",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Proof",
+            "sourceColumn": "Proof",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Conclusion",
+            "sourceColumn": "Conclusion",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Investigations",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    base = Table.TransformColumnTypes(ReadRegister(\"Investigations\", {\"InvestigationID\", \"FindingID\", \"AnalystID\", \"InvestigatedOn\", \"Why1\", \"Why2\", \"Why3\", \"Why4\", \"Why5\", \"Cause\", \"Proof\", \"Conclusion\"}), {{\"InvestigationID\", type text}, {\"FindingID\", type text}, {\"AnalystID\", type text}, {\"InvestigatedOn\", type date}, {\"Why1\", type text}, {\"Why2\", type text}, {\"Why3\", type text}, {\"Why4\", type text}, {\"Why5\", type text}, {\"Cause\", type text}, {\"Proof\", type text}, {\"Conclusion\", type text}}, \"en-US\")",
+                "in",
+                "    base"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Actions",
+        "columns": [
+          {
+            "name": "ActionID",
+            "sourceColumn": "ActionID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FindingID",
+            "sourceColumn": "FindingID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kind",
+            "sourceColumn": "Kind",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OwnerID",
+            "sourceColumn": "OwnerID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Task",
+            "sourceColumn": "Task",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssignedOn",
+            "sourceColumn": "AssignedOn",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "TargetDate",
+            "sourceColumn": "TargetDate",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Stage",
+            "sourceColumn": "Stage",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CompletedOn",
+            "sourceColumn": "CompletedOn",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Evidence",
+            "sourceColumn": "Evidence",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReviewerID",
+            "sourceColumn": "ReviewerID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VerifiedOn",
+            "sourceColumn": "VerifiedOn",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Effectiveness",
+            "sourceColumn": "Effectiveness",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Days late",
+            "sourceColumn": "Days late",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Due state",
+            "sourceColumn": "Due state",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Owner name",
+            "sourceColumn": "Owner name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Actions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    base = Table.TransformColumnTypes(ReadRegister(\"Actions\", {\"ActionID\", \"FindingID\", \"Kind\", \"OwnerID\", \"Task\", \"AssignedOn\", \"TargetDate\", \"Stage\", \"CompletedOn\", \"Evidence\", \"ReviewerID\", \"VerifiedOn\", \"Effectiveness\"}), {{\"ActionID\", type text}, {\"FindingID\", type text}, {\"Kind\", type text}, {\"OwnerID\", type text}, {\"Task\", type text}, {\"AssignedOn\", type date}, {\"TargetDate\", type date}, {\"Stage\", type text}, {\"CompletedOn\", type date}, {\"Evidence\", type text}, {\"ReviewerID\", type text}, {\"VerifiedOn\", type date}, {\"Effectiveness\", type text}}, \"en-US\"),",
+                "    review = Table.TransformColumnTypes(ReadRegister(\"Settings\", {\"SettingID\", \"ReviewDate\"}), {{\"SettingID\", type text}, {\"ReviewDate\", type date}}, \"en-US\"){0}[ReviewDate],",
+                "    people = Table.TransformColumnTypes(ReadRegister(\"People\", {\"PersonID\", \"FullName\", \"Team\", \"JobTitle\"}), {{\"PersonID\", type text}, {\"FullName\", type text}, {\"Team\", type text}, {\"JobTitle\", type text}}, \"en-US\"),",
+                "    age = Table.AddColumn(base, \"Days late\", each if [Stage] = \"Verified\" or [TargetDate] >= review then 0 else Duration.Days(review - [TargetDate]), Int64.Type),",
+                "    bucket = Table.AddColumn(age, \"Due state\", each if [Stage] = \"Verified\" then \"Verified\" else if [Days late] > 0 then \"Overdue\" else if [TargetDate] = review then \"Due today\" else \"Upcoming\", type text),",
+                "    joint = Table.NestedJoin(bucket, {\"OwnerID\"}, people, {\"PersonID\"}, \"OwnerRow\", JoinKind.LeftOuter),",
+                "    result = Table.ExpandTableColumn(joint, \"OwnerRow\", {\"FullName\"}, {\"Owner name\"})",
+                "in",
+                "    result"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Open actions",
+            "expression": "COUNTROWS(FILTER('Actions',  'Actions'[Stage] <> \"Verified\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Overdue actions",
+            "expression": "COUNTROWS(FILTER('Actions', 'Actions'[Days late] > 0)) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Awaiting review",
+            "expression": "COUNTROWS(FILTER('Actions',  'Actions'[Stage] = \"Awaiting review\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Due today",
+            "expression": "COUNTROWS(FILTER('Actions',  'Actions'[Due state] = \"Due today\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Oldest late days",
+            "expression": "MAX('Actions'[Days late]) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Late days only",
+            "expression": "VAR ageDays = MAX('Actions'[Days late]) RETURN IF(ageDays > 0, ageDays, BLANK())",
+            "formatString": "0"
+          }
+        ]
+      },
+      {
+        "name": "Lots",
+        "columns": [
+          {
+            "name": "LotID",
+            "sourceColumn": "LotID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WeekNo",
+            "sourceColumn": "WeekNo",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Supplier",
+            "sourceColumn": "Supplier",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Units",
+            "sourceColumn": "Units",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Certificate",
+            "sourceColumn": "Certificate",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Trace",
+            "sourceColumn": "Trace",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weld",
+            "sourceColumn": "Weld",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Material",
+            "sourceColumn": "Material",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Debris",
+            "sourceColumn": "Debris",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Basic check",
+            "sourceColumn": "Basic check",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Full check",
+            "sourceColumn": "Full check",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "New hold",
+            "sourceColumn": "New hold",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Week",
+            "sourceColumn": "Week",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Lots",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    base = Table.TransformColumnTypes(ReadRegister(\"Lots\", {\"LotID\", \"WeekNo\", \"Supplier\", \"Units\", \"Certificate\", \"Trace\", \"Weld\", \"Material\", \"Debris\"}), {{\"LotID\", type text}, {\"WeekNo\", Int64.Type}, {\"Supplier\", type text}, {\"Units\", Int64.Type}, {\"Certificate\", type text}, {\"Trace\", type text}, {\"Weld\", type text}, {\"Material\", type text}, {\"Debris\", type text}}, \"en-US\"),",
+                "    basic = Table.AddColumn(base, \"Basic check\", each if [Certificate] = \"OK\" and [Trace] = \"OK\" then \"Review\" else \"Hold\", type text),",
+                "    full = Table.AddColumn(basic, \"Full check\", each if [Basic check] = \"Review\" and [Weld] = \"OK\" and [Material] = \"OK\" and [Debris] = \"OK\" then \"Review\" else \"Hold\", type text),",
+                "    added = Table.AddColumn(full, \"New hold\", each if [Basic check] = \"Review\" and [Full check] = \"Hold\" then \"Yes\" else \"No\", type text),",
+                "    result = Table.AddColumn(added, \"Week\", each \"Week \" & Text.From([WeekNo]), type text)",
+                "in",
+                "    result"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Lots reviewed",
+            "expression": "COUNTROWS('Lots') + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Basic holds",
+            "expression": "COUNTROWS(FILTER('Lots', 'Lots'[Basic check] = \"Hold\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Full holds",
+            "expression": "COUNTROWS(FILTER('Lots', 'Lots'[Full check] = \"Hold\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "New holds",
+            "expression": "COUNTROWS(FILTER('Lots', 'Lots'[New hold] = \"Yes\" )) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Units in new holds",
+            "expression": "SUMX(FILTER('Lots', 'Lots'[New hold] = \"Yes\"), 'Lots'[Units]) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Extra units only",
+            "expression": "IF(SELECTEDVALUE('Lots'[New hold]) = \"Yes\", SUM('Lots'[Units]), BLANK())",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Gap file share",
+            "expression": "DIVIDE([Full holds], [Lots reviewed])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "ModelIndex",
+        "columns": [
+          {
+            "name": "Market",
+            "sourceColumn": "Market",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Brand",
+            "sourceColumn": "Brand",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Model code",
+            "sourceColumn": "Model code",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Notice IDs",
+            "sourceColumn": "Notice IDs",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Occurrences",
+            "sourceColumn": "Occurrences",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ModelIndex",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    raw = Table.TransformColumnTypes(ReadRegister(\"Notices\", {\"RecallID\", \"IssueDate\", \"Brand\", \"Models\", \"USUnits\", \"Reports\", \"Signal\", \"EvidenceNote\", \"RelatedID\", \"SourceURL\", \"Market\"}), {{\"RecallID\", type text}, {\"IssueDate\", type date}, {\"Brand\", type text}, {\"Models\", type text}, {\"USUnits\", Int64.Type}, {\"Reports\", Int64.Type}, {\"Signal\", type text}, {\"EvidenceNote\", type text}, {\"RelatedID\", type text}, {\"SourceURL\", type text}, {\"Market\", type text}}, \"en-US\"),",
+                "    parts = Table.TransformColumns(raw, {{\"Models\", each List.Distinct(List.Transform(Text.Split(_, \",\"), (v) => Text.Upper(Text.Trim(v)))), type list}, {\"Brand\", each Text.Upper(Text.Trim(_)), type text}}),",
+                "    exploded = Table.ExpandListColumn(parts, \"Models\"),",
+                "    names = Table.RenameColumns(exploded, {{\"Models\", \"Model code\"}}),",
+                "    result = Table.Group(names, {\"Market\",\"Brand\", \"Model code\"}, {{\"Notice IDs\", each Text.Combine(List.Sort(List.Distinct([RecallID])), \"  /  \"), type text}, {\"Occurrences\", each List.Count(List.Distinct([RecallID])), Int64.Type}})",
+                "in",
+                "    result"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Repeated codes",
+            "expression": "COUNTROWS(FILTER('ModelIndex', 'ModelIndex'[Occurrences] > 1)) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Repeat count",
+            "expression": "VAR n = MAX('ModelIndex'[Occurrences]) RETURN IF(n > 1, n, BLANK())",
+            "formatString": "0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "b9bae7db-16a6-51b9-82d2-8210eecb7fa1",
+        "fromTable": "Actions",
+        "fromColumn": "OwnerID",
+        "toTable": "People",
+        "toColumn": "PersonID"
+      },
+      {
+        "name": "a8a81f0a-989b-5581-8660-1acca49e5a1a",
+        "fromTable": "Actions",
+        "fromColumn": "FindingID",
+        "toTable": "Findings",
+        "toColumn": "FindingID"
+      },
+      {
+        "name": "8602f010-5cb0-5623-bfb6-f25b8fc09472",
+        "fromTable": "Investigations",
+        "fromColumn": "FindingID",
+        "toTable": "Findings",
+        "toColumn": "FindingID"
+      },
+      {
+        "name": "6f6e78a2-a4ce-5fec-8bac-a84f69a83d0d",
+        "fromTable": "Findings",
+        "fromColumn": "AuditID",
+        "toTable": "Audits",
+        "toColumn": "AuditID"
+      },
+      {
+        "name": "cf6330aa-8af0-5f9e-b614-d687999e5982",
+        "fromTable": "Findings",
+        "fromColumn": "RecallID",
+        "toTable": "Notices",
+        "toColumn": "RecallID"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataPath",
+        "kind": "m",
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=false]",
+        "description": "Blank uses the bundled practice register. Otherwise enter a full Excel, JSON or Access database path."
+      },
+      {
+        "name": "ReadRegister",
+        "kind": "m",
+        "expression": [
+          "(groupName as text, cols as list) as table =>",
+          "let",
+          "    p = if DataPath = null then \"\" else Text.Trim(DataPath),",
+          "    accdb = Text.EndsWith(Text.Lower(p), \".accdb\"),",
+          "    payload = if p = \"\" then Binary.FromText(\"eyJTZXR0aW5ncyI6W3siU2V0dGluZ0lEIjoiTWFpbiIsIlJldmlld0RhdGUiOiIyMDI2LTEyLTE5In1dLCJQZW9wbGUiOlt7IlBlcnNvbklEIjoiUDAxIiwiRnVsbE5hbWUiOiJNYXlhIENoZW4iLCJUZWFtIjoiUXVhbGl0eSIsIkpvYlRpdGxlIjoiSW50ZXJuYWwgYXVkaXRvciJ9LHsiUGVyc29uSUQiOiJQMDIiLCJGdWxsTmFtZSI6IkpvbiBCZWxsIiwiVGVhbSI6IlN1cHBseSBjaGFpbiIsIkpvYlRpdGxlIjoiU3VwcGxpZXIgcXVhbGl0eSBsZWFkIn0seyJQZXJzb25JRCI6IlAwMyIsIkZ1bGxOYW1lIjoiSXJpcyBTaGFoIiwiVGVhbSI6Ik9wZXJhdGlvbnMiLCJKb2JUaXRsZSI6IlJlY2VpdmluZyBzdXBlcnZpc29yIn0seyJQZXJzb25JRCI6IlAwNCIsIkZ1bGxOYW1lIjoiTGVvIFJ1aXoiLCJUZWFtIjoiRW5naW5lZXJpbmciLCJKb2JUaXRsZSI6IlByb2Nlc3MgZW5naW5lZXIifSx7IlBlcnNvbklEIjoiUDA1IiwiRnVsbE5hbWUiOiJOb3JhIEV2YW5zIiwiVGVhbSI6IlNlcnZpY2UiLCJKb2JUaXRsZSI6IlJldHVybnMgY29vcmRpbmF0b3IifSx7IlBlcnNvbklEIjoiUDA2IiwiRnVsbE5hbWUiOiJLYWkgTWFydGluIiwiVGVhbSI6IlN5c3RlbXMiLCJKb2JUaXRsZSI6IlByb2R1Y3QgZGF0YSBhbmFseXN0In1dLCJOb3RpY2VzIjpbeyJSZWNhbGxJRCI6IjI0LTAzMSIsIklzc3VlRGF0ZSI6IjIwMjMtMTEtMjIiLCJCcmFuZCI6Ikxlbm92byIsIk1vZGVscyI6IlBCTEcyVyIsIlVTVW5pdHMiOjI4NTAsIlJlcG9ydHMiOjEsIlNpZ25hbCI6Ikxvb3NlIGZhc3RlbmVycyIsIkV2aWRlbmNlTm90ZSI6Ikxvb3NlIGludGVybmFsIHNjcmV3cyBjYW4gY2F1c2UgYSBzaG9ydC4gTWFudWZhY3R1cmluZyBkYXRlIGFsb25lIGNhbm5vdCByZXNvbHZlIHNlcmlhbCBlbGlnaWJpbGl0eS4iLCJSZWxhdGVkSUQiOiIiLCJTb3VyY2VVUkwiOiJodHRwczovL3d3dy5jcHNjLmdvdi9SZWNhbGxzLzIwMjQvTGVub3ZvLVJlY2FsbHMtVVNCLUMtTGFwdG9wLVBvd2VyLUJhbmtzLUR1ZS10by1GaXJlLUhhemFyZCIsIk1hcmtldCI6IlVTIn0seyJSZWNhbGxJRCI6IjI0LTI3MSIsIklzc3VlRGF0ZSI6IjIwMjQtMDYtMjAiLCJCcmFuZCI6Im15Q2hhcmdlIiwiTW9kZWxzIjoiQU8xMEZLLUEsIEFPMTBGSy1CLCBBTzEwRkstQyIsIlVTVW5pdHMiOjU2NzAwMCwiUmVwb3J0cyI6MTIwLCJTaWduYWwiOiJPdmVyaGVhdGluZyIsIkV2aWRlbmNlTm90ZSI6IlJlcG9ydCBjb3VudCBpbmNsdWRlcyAxMTUgcmV0YWlsZXIgcmV0dXJucyBhbmQgZml2ZSByZXBvcnRzIHRvIHRoZSBmaXJtLiIsIlJlbGF0ZWRJRCI6IiIsIlNvdXJjZVVSTCI6Imh0dHBzOi8vd3d3LmNwc2MuZ292L1JlY2FsbHMvMjAyNC9teUNoYXJnZS1SZWNhbGxzLVBPV0VSLUhVQi1BbGwtSW4tT25lLVBvcnRhYmxlLUNoYXJnZXJzLUR1ZS10by1GaXJlLWFuZC1CdXJuLUhhemFyZHMtU29sZC1FeGNsdXNpdmVseS1hdC1Db3N0Y28iLCJNYXJrZXQiOiJVUyJ9LHsiUmVjYWxsSUQiOiIyNC0yODciLCJJc3N1ZURhdGUiOiIyMDI0LTA2LTI3IiwiQnJhbmQiOiJCYXNldXMiLCJNb2RlbHMiOiJQUENYTTA2LCBQUENYVzA2IiwiVVNVbml0cyI6MTMyMDAwLCJSZXBvcnRzIjoxNzEsIlNpZ25hbCI6IlN3ZWxsaW5nIiwiRXZpZGVuY2VOb3RlIjoiMTMyIHN3ZWxsaW5nIG9yIGJ1bGdpbmcgcmVwb3J0cyBhbmQgMzkgZmlyZSByZXBvcnRzLiBDb21wYXJlIHRoZSBsYXRlciBCYXNldXMgbm90aWNlLiIsIlJlbGF0ZWRJRCI6IiIsIlNvdXJjZVVSTCI6Imh0dHBzOi8vd3d3LmNwc2MuZ292L1JlY2FsbHMvMjAyNC9CYXNldXMtTWFnbmV0aWMtV2lyZWxlc3MtQ2hhcmdpbmctUG93ZXItQmFua3MtUmVjYWxsZWQtRHVlLXRvLUZpcmUtSGF6YXJkLUltcG9ydGVkLWJ5LVNoZW56aGVuLUJhc2V1cy1UZWNobm9sb2d5IiwiTWFya2V0IjoiVVMifSx7IlJlY2FsbElEIjoiMjUtMDExIiwiSXNzdWVEYXRlIjoiMjAyNC0xMC0xNyIsIkJyYW5kIjoiQW5rZXIiLCJNb2RlbHMiOiJBMTY0MiwgQTE2NDcsIEExNjUyIiwiVVNVbml0cyI6MjEwMCwiUmVwb3J0cyI6MjgsIlNpZ25hbCI6Ik92ZXJoZWF0aW5nIiwiRXZpZGVuY2VOb3RlIjoiVHdvIG1vZGVsIGNvZGVzIGFsc28gYXBwZWFyIGluIGEgbGF0ZXIgbm90aWNlLiBMb3QgYW5kIHNlcmlhbCBzY29wZSBtdXN0IGJlIGNoZWNrZWQgaW5kZXBlbmRlbnRseS4iLCJSZWxhdGVkSUQiOiIiLCJTb3VyY2VVUkwiOiJodHRwczovL3d3dy5jcHNjLmdvdi9SZWNhbGxzLzIwMjUvQW5rZXItUG93ZXItQmFua3MtUmVjYWxsZWQtRHVlLXRvLUZpcmUtYW5kLUJ1cm4tSGF6YXJkcy1NYW51ZmFjdHVyZWQtYnktQW5rZXItSW5ub3ZhdGlvbnMiLCJNYXJrZXQiOiJVUyJ9LHsiUmVjYWxsSUQiOiIyNS0wNjEiLCJJc3N1ZURhdGUiOiIyMDI0LTEyLTA1IiwiQnJhbmQiOiJCZWxraW4iLCJNb2RlbHMiOiJCUEQwMDUiLCJVU1VuaXRzIjo0MDAwLCJSZXBvcnRzIjoxLCJTaWduYWwiOiJGaXJlIiwiRXZpZGVuY2VOb3RlIjoiVGhlIGlzc3VlciByZXBvcnRlZCBhIGZpcmUgd2l0aCBwcm9wZXJ0eSBkYW1hZ2UgaW52b2x2aW5nIGEgcG9ydGFibGUgd2F0Y2ggY2hhcmdlci4iLCJSZWxhdGVkSUQiOiIiLCJTb3VyY2VVUkwiOiJodHRwczovL3d3dy5jcHNjLmdvdi9SZWNhbGxzLzIwMjUvQmVsa2luLVJlY2FsbHMtUG9ydGFibGUtV2lyZWxlc3MtQmF0dGVyeS1DaGFyZ2Vycy1mb3ItU21hcnQtV2F0Y2hlcy1EdWUtdG8tRmlyZS1IYXphcmQiLCJNYXJrZXQiOiJVUyJ9LHsiUmVjYWxsSUQiOiIyNS0wNzIiLCJJc3N1ZURhdGUiOiIyMDI0LTEyLTE5IiwiQnJhbmQiOiJDaGFybWFzdCIsIk1vZGVscyI6IlcxMDU2IiwiVVNVbml0cyI6NDg4MDAwLCJSZXBvcnRzIjo0NCwiU2lnbmFsIjoiT3ZlcmhlYXRpbmciLCJFdmlkZW5jZU5vdGUiOiJSZXBvcnRlZCBzeW1wdG9tcyBpbmNsdWRlIGV4cGFuc2lvbiwgc21va2UgYW5kIGlnbml0aW9uLiBUaGUgbm90aWNlIGRlc2NyaWJlcyBmb3VyIGJ1cm4gb3IgYmxpc3RlciByZXBvcnRzLiIsIlJlbGF0ZWRJRCI6IiIsIlNvdXJjZVVSTCI6Imh0dHBzOi8vd3d3LmNwc2MuZ292L1JlY2FsbHMvMjAyNS9DaGFybWFzdC1Qb3dlci1CYW5rcy1SZWNhbGxlZC1EdWUtdG8tRmlyZS1hbmQtQnVybi1IYXphcmRzLVNvbGQtYnktQ2hhcm1hc3QtRXhjbHVzaXZlbHktb24tQW1hem9uLWNvbSIsIk1hcmtldCI6IlVTIn0seyJSZWNhbGxJRCI6IjI1LTI0OCIsIklzc3VlRGF0ZSI6IjIwMjUtMDUtMDEiLCJCcmFuZCI6IkJhc2V1cyIsIk1vZGVscyI6IkJTLTMwS1AzNjUiLCJVU1VuaXRzIjo1NTM4MCwiUmVwb3J0cyI6NzYsIlNpZ25hbCI6IlN3ZWxsaW5nIiwiRXZpZGVuY2VOb3RlIjoiNzIgYnVsZ2luZyByZXBvcnRzIGFuZCBmb3VyIGZpcmUgcmVwb3J0cy4gUmVwbGFjZW1lbnQgdW5pdHMgc2hhcmUgYSBtb2RlbCBjb2RlIGJ1dCB1c2UgYSBkaWZmZXJlbnQgc2VyaWFsIHN1ZmZpeC4iLCJSZWxhdGVkSUQiOiIiLCJTb3VyY2VVUkwiOiJodHRwczovL3d3dy5jcHNjLmdvdi9SZWNhbGxzLzIwMjUvQmFzZXVzLVBvcnRhYmxlLUNoYXJnZXJzLVJlY2FsbGVkLUR1ZS10by1GaXJlLUhhemFyZC1Tb2xkLW9uLUFtYXpvbi1jb20tYnktU2hlbnpoZW4tQmFzZXVzLVRlY2hub2xvZ3kiLCJNYXJrZXQiOiJVUyJ9LHsiUmVjYWxsSUQiOiIyNS0zMzgiLCJJc3N1ZURhdGUiOiIyMDI1LTA2LTEyIiwiQnJhbmQiOiJBbmtlciIsIk1vZGVscyI6IkExMjYzIiwiVVNVbml0cyI6MTE1ODAwMCwiUmVwb3J0cyI6MTksIlNpZ25hbCI6IkZpcmUiLCJFdmlkZW5jZU5vdGUiOiJUaGUgc2NvcGUgZGVwZW5kcyBvbiBib3RoIHRoZSBwcm9kdWN0IG1vZGVsIGFuZCBzZXJpYWwgbnVtYmVyLiIsIlJlbGF0ZWRJRCI6IiIsIlNvdXJjZVVSTCI6Imh0dHBzOi8vd3d3LmNwc2MuZ292L1JlY2FsbHMvMjAyNS9Nb3JlLXRoYW4tT25lLU1pbGxpb24tQW5rZXItUG93ZXItQmFua3MtUmVjYWxsZWQtRHVlLXRvLUZpcmUtYW5kLUJ1cm4tSGF6YXJkcy1NYW51ZmFjdHVyZWQtYnktQW5rZXItSW5ub3ZhdGlvbnMiLCJNYXJrZXQiOiJVUyJ9LHsiUmVjYWxsSUQiOiIyNS00MzciLCJJc3N1ZURhdGUiOiIyMDI1LTA4LTE0IiwiQnJhbmQiOiJFU1IiLCJNb2RlbHMiOiIyRzUyMCwgMkc1MDVCLCAyRzUxMkIiLCJVU1VuaXRzIjoyNDAwMCwiUmVwb3J0cyI6OSwiU2lnbmFsIjoiRmlyZSIsIkV2aWRlbmNlTm90ZSI6Ik9yaWdpbmFsIHNjb3BlLiBTZWUgdGhlIE9jdG9iZXIgZXhwYW5zaW9uIGJlZm9yZSByZXZpZXdpbmcgbWF0Y2hpbmcgcHJvZHVjdCBjb2Rlcy4iLCJSZWxhdGVkSUQiOiIiLCJTb3VyY2VVUkwiOiJodHRwczovL3d3dy5jcHNjLmdvdi9SZWNhbGxzLzIwMjUvRVNSLUhhbG9Mb2NrLVdpcmVsZXNzLVBvd2VyLUJhbmtzLVJlY2FsbGVkLUR1ZS10by1GaXJlLWFuZC1CdXJuLUhhemFyZHMtRGlzdHJpYnV0ZWQtYnktV2F5bWVldCIsIk1hcmtldCI6IlVTIn0seyJSZWNhbGxJRCI6IjI1LTQ2NiIsIklzc3VlRGF0ZSI6IjIwMjUtMDktMTgiLCJCcmFuZCI6IkFua2VyIiwiTW9kZWxzIjoiQTE2NDcsIEExNjUyLCBBMTI1NywgQTE2ODEsIEExNjg5IiwiVVNVbml0cyI6NDgxMDAwLCJSZXBvcnRzIjozMywiU2lnbmFsIjoiRmlyZSIsIkV2aWRlbmNlTm90ZSI6IkExNjQ3IGFuZCBBMTY1MiByZWN1ciBmcm9tIG5vdGljZSAyNS0wMTEuIFRoZSB0d28gbm90aWNlcyBkbyBub3QgZXN0YWJsaXNoIG1hdGNoaW5nIHNlcmlhbCByYW5nZXMuIiwiUmVsYXRlZElEIjoiIiwiU291cmNlVVJMIjoiaHR0cHM6Ly93d3cuY3BzYy5nb3YvUmVjYWxscy8yMDI1L0Fua2VyLVBvd2VyLUJhbmtzLVJlY2FsbGVkLUR1ZS10by1GaXJlLWFuZC1CdXJuLUhhemFyZHMtTWFudWZhY3R1cmVkLWJ5LUFua2VyLUlubm92YXRpb25zLTEiLCJNYXJrZXQiOiJVUyJ9LHsiUmVjYWxsSUQiOiIyNi0wMTEiLCJJc3N1ZURhdGUiOiIyMDI1LTEwLTA5IiwiQnJhbmQiOiJFU1IiLCJNb2RlbHMiOiIyRzUwNSIsIlVTVW5pdHMiOjE5NTAwLCJSZXBvcnRzIjoyMCwiU2lnbmFsIjoiRmlyZSIsIkV2aWRlbmNlTm90ZSI6IkV4cGFuc2lvbiBhZGRzIG1vZGVsIDJHNTA1LiBJbmNpZGVudHMgbWF5IG92ZXJsYXAgcHJpb3IgcmVwb3J0cy4gVW5pdHMgc2hvd24gaGVyZSBhcmUgdGhlIGFkZGVkIFVTIHNjb3BlLiIsIlJlbGF0ZWRJRCI6IjI1LTQzNyIsIlNvdXJjZVVSTCI6Imh0dHBzOi8vd3d3LmNwc2MuZ292L1JlY2FsbHMvMjAyNi9FU1ItSGFsb0xvY2stV2lyZWxlc3MtUG93ZXItQmFua3MtUmVjYWxsLUV4cGFuZGVkLXRvLUluY2x1ZGUtQWRkaXRpb25hbC1Nb2RlbC1EdWUtdG8tRmlyZS1hbmQtQnVybi1IYXphcmRzLURpc3RyaWJ1dGVkLWJ5LVdheW1lZXQiLCJNYXJrZXQiOiJVUyJ9LHsiUmVjYWxsSUQiOiIyNi0xMzUiLCJJc3N1ZURhdGUiOiIyMDI1LTEyLTA1IiwiQnJhbmQiOiJJTklVIiwiTW9kZWxzIjoiQkktQjQxIiwiVVNVbml0cyI6MjEwMDAwLCJSZXBvcnRzIjoxNSwiU2lnbmFsIjoiT3ZlcmhlYXRpbmciLCJFdmlkZW5jZU5vdGUiOiJUaGUgbm90aWNlIHJlcG9ydHMgMTEgZmlyZXMgYW1vbmcgMTUgb3ZlcmhlYXRpbmcgcmVwb3J0cy4gUmV2aWV3IHNlcmlhbCBzY29wZSBpbiB0aGUgb2ZmaWNpYWwgbm90aWNlLiIsIlJlbGF0ZWRJRCI6IiIsIlNvdXJjZVVSTCI6Imh0dHBzOi8vd3d3LmNwc2MuZ292L1JlY2FsbHMvMjAyNi9JTklVLVJlY2FsbHMtUG93ZXItQmFua3MtRHVlLXRvLUZpcmUtYW5kLUJ1cm4tSGF6YXJkcy1Tb2xkLW9uLUFtYXpvbiIsIk1hcmtldCI6IlVTIn0seyJSZWNhbGxJRCI6IkpQLTQ4OSIsIklzc3VlRGF0ZSI6IjIwMjQtMDktMTciLCJCcmFuZCI6IkFua2VyIiwiTW9kZWxzIjoiQTE2NDcsIEExNjQyIiwiVVNVbml0cyI6bnVsbCwiUmVwb3J0cyI6bnVsbCwiU2lnbmFsIjoiV2VsZCBpbnRlZ3JpdHkiLCJFdmlkZW5jZU5vdGUiOiJBbmtlciBKYXBhbiByZXBvcnRlZCBleGNlc3NpdmUgaG9ybiB3ZWFyIGFuZCBpbnN1ZmZpY2llbnQgYXR0YWNobWVudCBpbiBzb21lIGNlbGxzLiBUaGUgbm90aWNlIGlkZW50aWZpZWQgYSBwb3NzaWJsZSBpbnRlcm5hbCBzaG9ydC4iLCJSZWxhdGVkSUQiOiIiLCJTb3VyY2VVUkwiOiJodHRwczovL2NvcnAuYW5rZXJqYXBhbi5jb20vbmV3cy80ODkiLCJNYXJrZXQiOiJKUCJ9LHsiUmVjYWxsSUQiOiJKUC01NTUiLCJJc3N1ZURhdGUiOiIyMDI1LTA2LTI2IiwiQnJhbmQiOiJBbmtlciIsIk1vZGVscyI6IkExMjU3LCBBMTY0NywgQTE2NTIsIEExNjQyIiwiVVNVbml0cyI6bnVsbCwiUmVwb3J0cyI6bnVsbCwiU2lnbmFsIjoiTWF0ZXJpYWwgY2hhbmdlIiwiRXZpZGVuY2VOb3RlIjoiQ29udGludWVkIGludmVzdGlnYXRpb24gZm91bmQgdW5hcHByb3ZlZCB1c2Ugb2YgbWF0ZXJpYWwgYmVsb3cgc3BlY2lmaWNhdGlvbi4gVHdvIGV4aXN0aW5nIG1vZGVscyBoYWQgYnJvYWRlciBzY29wZS4gVHdvIHdlcmUgYWRkZWQuIiwiUmVsYXRlZElEIjoiSlAtNDg5IiwiU291cmNlVVJMIjoiaHR0cHM6Ly9jb3JwLmFua2VyamFwYW4uY29tL25ld3MvNTU1IiwiTWFya2V0IjoiSlAifSx7IlJlY2FsbElEIjoiSlAtNTc5IiwiSXNzdWVEYXRlIjoiMjAyNS0xMC0yMSIsIkJyYW5kIjoiQW5rZXIiLCJNb2RlbHMiOiJBMTI2MywgQTMxMTcsIEEzMTMwLCBBMzMwNSIsIlVTVW5pdHMiOm51bGwsIlJlcG9ydHMiOm51bGwsIlNpZ25hbCI6IlBhcnRpY2xlIGNvbnRyb2wiLCJFdmlkZW5jZU5vdGUiOiJUaGUgY29tcGFueSByZXBvcnRlZCBpbmFkZXF1YXRlIGNvbnRyb2wgb2YgZGVicmlzIGR1cmluZyBlbGVjdHJvZGUgY3V0dGluZy4gVGhlIHNjb3BlIGluY2x1ZGVzIHRocmVlIHNwZWFrZXJzIGFuZCBhIHBvd2VyIGJhbmsuIiwiUmVsYXRlZElEIjoiIiwiU291cmNlVVJMIjoiaHR0cHM6Ly9jb3JwLmFua2VyamFwYW4uY29tL25ld3MvNTc5IiwiTWFya2V0IjoiSlAifV0sIkF1ZGl0cyI6W3siQXVkaXRJRCI6IkFVMDEiLCJUaXRsZSI6IlN1cHBsaWVyIGFsZXJ0IGludGFrZSIsIkFyZWEiOiJTdXBwbHkgY2hhaW4iLCJBdWRpdG9ySUQiOiJQMDEiLCJBdWRpdERhdGUiOiIyMDI2LTEwLTE1IiwiQ3JpdGVyaWEiOiJRUC0wMTogbG9nIGVhY2ggYWxlcnQsIHJldmlldyBwcmV2aW91cyBtb2RlbHMgYW5kIGxpbmsgc2NvcGUgY2hhbmdlcy4iLCJTY29wZSI6IkFua2VyLCBCYXNldXMgYW5kIEVTUiBub3RpY2VzLiBPcmlnaW5hbCBzYW1wbGUgb2YgMTIgVVMgYWxlcnRzLiIsIlN0YWdlIjoiQ29tcGxldGUifSx7IkF1ZGl0SUQiOiJBVTAyIiwiVGl0bGUiOiJSZWNlaXZpbmcgdHJhY2VhYmlsaXR5IiwiQXJlYSI6Ik9wZXJhdGlvbnMiLCJBdWRpdG9ySUQiOiJQMDEiLCJBdWRpdERhdGUiOiIyMDI2LTExLTAzIiwiQ3JpdGVyaWEiOiJRUC0wMjogY2FwdHVyZSBzZXJpYWxzIGFuZCByZXRhaW4gYSB0cmFjZWFibGUgcmVjb3JkIGZvciBlYWNoIHNjcmVlbmluZyBkZWNpc2lvbi4iLCJTY29wZSI6IlJldmlldyAzMCB0ZXN0IHJlY2VpcHRzIGFnYWluc3QgcHJvZHVjdCBhbmQgc2VyaWFsIHJlY29yZHMuIiwiU3RhZ2UiOiJDb21wbGV0ZSJ9LHsiQXVkaXRJRCI6IkFVMDMiLCJUaXRsZSI6IlJldHVybnMgYW5kIGVzY2FsYXRpb24iLCJBcmVhIjoiU2VydmljZSIsIkF1ZGl0b3JJRCI6IlAwMiIsIkF1ZGl0RGF0ZSI6IjIwMjYtMTEtMjMiLCJDcml0ZXJpYSI6IlFQLTAzOiBjb2RlIHRoZSBzeW1wdG9tLCBhc3NpZ24gYSByZXZpZXdlciBhbmQgcmVjb3JkIGVzY2FsYXRpb24gdGltZS4iLCJTY29wZSI6IlJldmlldyAyNSBzeW50aGV0aWMgcmV0dXJuIGNhc2VzIGZvciBjb21wbGV0ZSBkb2N1bWVudGF0aW9uLiIsIlN0YWdlIjoiQ29tcGxldGUifSx7IkF1ZGl0SUQiOiJBVTA0IiwiVGl0bGUiOiJDb3JyZWN0aXZlIGFjdGlvbiB2ZXJpZmljYXRpb24iLCJBcmVhIjoiUXVhbGl0eSIsIkF1ZGl0b3JJRCI6IlAwMSIsIkF1ZGl0RGF0ZSI6IjIwMjYtMTItMDgiLCJDcml0ZXJpYSI6IlFQLTA0OiBrZWVwIGV2aWRlbmNlIG9mIGltcGxlbWVudGF0aW9uIGFuZCBpbmRlcGVuZGVudCBlZmZlY3RpdmVuZXNzIHJldmlldy4iLCJTY29wZSI6IlNhbXBsZSAxMCBoaXN0b3JpY2FsIGludGVybmFsIGNvcnJlY3RpdmUgYWN0aW9ucy4iLCJTdGFnZSI6IkluIHByb2dyZXNzIn0seyJBdWRpdElEIjoiQVUwNSIsIlRpdGxlIjoiUmVwZWF0IGNvbnRyb2wgcmV2aWV3IiwiQXJlYSI6IkVuZ2luZWVyaW5nIiwiQXVkaXRvcklEIjoiUDAxIiwiQXVkaXREYXRlIjoiMjAyNi0xMi0yOCIsIkNyaXRlcmlhIjoiUVAtMDU6IHJldGVzdCB1cGRhdGVkIGNvbnRyb2xzIHVzaW5nIG5ldyByZWNvcmRzLiIsIlNjb3BlIjoiUmVzYW1wbGUgMjAgcmVjZWlwdHMgYW5kIDE1IHJldHVybnMgYWZ0ZXIgY2hhbmdlcy4iLCJTdGFnZSI6IlBsYW5uZWQifSx7IkF1ZGl0SUQiOiJBVTA2IiwiVGl0bGUiOiJTdXBwbGllciBsb3QgcmVjb3JkcyIsIkFyZWEiOiJTdXBwbGllciBxdWFsaXR5IiwiQXVkaXRvcklEIjoiUDAxIiwiQXVkaXREYXRlIjoiMjAyNi0xMi0xNiIsIkNyaXRlcmlhIjoiU1EtMDYgcmVxdWlyZXMgdHJhY2VhYmxlIGxvdCBldmlkZW5jZSBmb3IgdGhlIGNlcnRpZmljYXRlLCBpZGVudGl0eSwgdG9vbCBoaXN0b3J5LCBtYXRlcmlhbCBhcHByb3ZhbCBhbmQgZGVicmlzIGNoZWNrLiIsIlNjb3BlIjoiNjAgY29uc3RydWN0ZWQgbG90cyBpbiBzaXggd2Vla3MgYW5kIHRocmVlIGZpY3Rpb25hbCBjZWxscy4gRWFjaCByb3cgaXMgb25lIHJlY2VpcHQgbG90LiIsIlN0YWdlIjoiSW4gcHJvZ3Jlc3MifV0sIkZpbmRpbmdzIjpbeyJGaW5kaW5nSUQiOiJOQzAxIiwiQXVkaXRJRCI6IkFVMDEiLCJSZWNhbGxJRCI6IjI1LTQ2NiIsIlN1bW1hcnkiOiJSZXBlYXQgbW9kZWxzIG1pc3NlZCBkdXJpbmcgc2NyZWVuaW5nIiwiUmVxdWlyZW1lbnQiOiJRUC0wMSByZXF1aXJlcyBhIHByaW9yLW1vZGVsIHNlYXJjaC4iLCJFdmlkZW5jZSI6IjIgcmVjdXJyaW5nIG1vZGVsIGNvZGVzIHdlcmUgYWJzZW50IGZyb20gdGhlIHJldmlldyBsb2cuIiwiU2V2ZXJpdHkiOiJIaWdoIiwiT3duZXJJRCI6IlAwNiIsIkZvdW5kT24iOiIyMDI2LTEwLTE1IiwiQ29udGFpbm1lbnQiOiJNYW51YWxseSByZWNvbmNpbGUgdGhlIGVudGlyZSBub3RpY2Ugc2V0IGJlZm9yZSBjbGVhcmluZyByZWNvcmRzLiJ9LHsiRmluZGluZ0lEIjoiTkMwMiIsIkF1ZGl0SUQiOiJBVTAxIiwiUmVjYWxsSUQiOiIyNi0wMTEiLCJTdW1tYXJ5IjoiRXhwYW5zaW9uIHJlY29yZGVkIGFzIGFuIHVucmVsYXRlZCBldmVudCIsIlJlcXVpcmVtZW50IjoiUVAtMDEgcmVxdWlyZXMgYSBsaW5rIHRvIHRoZSBvcmlnaW5hbCBhbGVydC4iLCJFdmlkZW5jZSI6IlRoZSB0ZXN0IHJlZ2lzdGVyIGxpc3RlZCB0aGUgT2N0b2JlciBleHBhbnNpb24gd2l0aG91dCBpdHMgQXVndXN0IHBhcmVudC4iLCJTZXZlcml0eSI6Ik1lZGl1bSIsIk93bmVySUQiOiJQMDIiLCJGb3VuZE9uIjoiMjAyNi0xMC0xNSIsIkNvbnRhaW5tZW50IjoiQ3Jvc3MtcmVmZXJlbmNlIHRoZSB0d28gcmVjb3JkcyBhbmQgc3VwcHJlc3MgZHVwbGljYXRlIHJvbGx1cHMuIn0seyJGaW5kaW5nSUQiOiJOQzAzIiwiQXVkaXRJRCI6IkFVMDIiLCJSZWNhbGxJRCI6IjI1LTI0OCIsIlN1bW1hcnkiOiJSZXBsYWNlbWVudCByZWNvcmRzIGxhY2sgc2VyaWFsIHN1ZmZpeGVzIiwiUmVxdWlyZW1lbnQiOiJRUC0wMiByZXF1aXJlcyBhIGNvbXBsZXRlIHNlcmlhbCBmb3IgYWxsIHJlcGxhY2VtZW50cy4iLCJFdmlkZW5jZSI6IjYgb2YgMzAgc2FtcGxlIHJlY2VpcHRzIGNvbnRhaW5lZCBvbmx5IGEgbW9kZWwgY29kZS4iLCJTZXZlcml0eSI6IkhpZ2giLCJPd25lcklEIjoiUDAzIiwiRm91bmRPbiI6IjIwMjYtMTEtMDMiLCJDb250YWlubWVudCI6IlJvdXRlIGluY29tcGxldGUgcmVjZWlwdHMgdG8gdGhlIHF1YWxpdHkgbGVhZCBmb3IgbWFudWFsIGRpc3Bvc2l0aW9uLiJ9LHsiRmluZGluZ0lEIjoiTkMwNCIsIkF1ZGl0SUQiOiJBVTAyIiwiUmVjYWxsSUQiOiIyNC0wMzEiLCJTdW1tYXJ5IjoiUmVjZWlwdCByZXZpZXcgcmVsaWVzIG9uIGRhdGUgYWxvbmUiLCJSZXF1aXJlbWVudCI6IlFQLTAyIHJlcXVpcmVzIHNlcmlhbC1sZXZlbCBldmlkZW5jZSBiZWZvcmUgcmVsZWFzZS4iLCJFdmlkZW5jZSI6IjQgb2YgMzAgcmVjZWlwdCByZXZpZXdzIGhhZCBhIGRhdGUgYnV0IG5vIHNlcmlhbCBjb25maXJtYXRpb24uIiwiU2V2ZXJpdHkiOiJIaWdoIiwiT3duZXJJRCI6IlAwNCIsIkZvdW5kT24iOiIyMDI2LTExLTAzIiwiQ29udGFpbm1lbnQiOiJQYXVzZSBjbGVhcmFuY2Ugb2YgdGhlIGZvdXIgcmVjb3JkcyB1bnRpbCByZXZpZXdlZC4ifSx7IkZpbmRpbmdJRCI6Ik5DMDUiLCJBdWRpdElEIjoiQVUwMyIsIlJlY2FsbElEIjoiMjQtMjg3IiwiU3VtbWFyeSI6IlN3ZWxsaW5nIHJlcG9ydHMgaGlkZGVuIHVuZGVyIGdlbmVyYWwgcmV0dXJucyIsIlJlcXVpcmVtZW50IjoiUVAtMDMgcmVxdWlyZXMgYSBzcGVjaWZpYyBzeW1wdG9tIGNvZGUuIiwiRXZpZGVuY2UiOiJGaXZlIGJ1bGdpbmcgY29tcGxhaW50cyB3ZXJlIGNsYXNzaWZpZWQgYXMgZ2VuZXJhbCByZXR1cm5zIGluIGEgMjUtcmVjb3JkIHNhbXBsZS4iLCJTZXZlcml0eSI6IkhpZ2giLCJPd25lcklEIjoiUDA1IiwiRm91bmRPbiI6IjIwMjYtMTEtMjMiLCJDb250YWlubWVudCI6IkFzayBhIHF1YWxpdHkgcmV2aWV3ZXIgdG8gcmVhZCBhbmQgcmVjb2RlIG9wZW4gbmFycmF0aXZlcy4ifSx7IkZpbmRpbmdJRCI6Ik5DMDYiLCJBdWRpdElEIjoiQVUwMyIsIlJlY2FsbElEIjoiMjQtMjcxIiwiU3VtbWFyeSI6IlJldGFpbCByZXR1cm5zIG9taXR0ZWQgZnJvbSBlc2NhbGF0aW9uIGxvZyIsIlJlcXVpcmVtZW50IjoiUVAtMDMgcmVxdWlyZXMgYWxsIGNvbXBsYWludCBjaGFubmVscyB0byBlbnRlciByZXZpZXcuIiwiRXZpZGVuY2UiOiIzIG9mIDI1IGNhc2VzIGZyb20gYSByZXRhaWxlciBmZWVkIGhhZCBubyBlc2NhbGF0aW9uIHRpbWVzdGFtcC4iLCJTZXZlcml0eSI6Ik1lZGl1bSIsIk93bmVySUQiOiJQMDUiLCJGb3VuZE9uIjoiMjAyNi0xMS0yMyIsIkNvbnRhaW5tZW50IjoiUmVjb25jaWxlIHRoZSByZXRhaWxlciBmaWxlIG1hbnVhbGx5IGVhY2ggc2hpZnQuIn0seyJGaW5kaW5nSUQiOiJOQzA3IiwiQXVkaXRJRCI6IkFVMDQiLCJSZWNhbGxJRCI6IjI2LTEzNSIsIlN1bW1hcnkiOiJDbG9zdXJlIGV2aWRlbmNlIGxhY2tzIGluZGVwZW5kZW50IHJldmlldyIsIlJlcXVpcmVtZW50IjoiUVAtMDQgcmVxdWlyZXMgZWZmZWN0aXZlbmVzcyBldmlkZW5jZSBhbmQgYSBzZWNvbmQgcmV2aWV3ZXIuIiwiRXZpZGVuY2UiOiIyIG9mIDEwIHNhbXBsZSBmaWxlcyB1c2VkIHRoZSBzYW1lIHBlcnNvbiBmb3IgYWN0aW9uIGFuZCBhcHByb3ZhbC4iLCJTZXZlcml0eSI6IkhpZ2giLCJPd25lcklEIjoiUDAxIiwiRm91bmRPbiI6IjIwMjYtMTItMDgiLCJDb250YWlubWVudCI6IlJldHVybiBib3RoIGZpbGVzIHRvIHRoZSByZXZpZXcgcXVldWUuIn0seyJGaW5kaW5nSUQiOiJOQzA4IiwiQXVkaXRJRCI6IkFVMDQiLCJSZWNhbGxJRCI6IjI1LTMzOCIsIlN1bW1hcnkiOiJWZXJpZmllcnMgY2Fubm90IHJldHJpZXZlIHN1cHBvcnRpbmcgcmVjb3JkcyIsIlJlcXVpcmVtZW50IjoiUVAtMDQgcmVxdWlyZXMgYSByZXRyaWV2YWJsZSByZWNvcmQgd2l0aCBhIHN0YWJsZSByZWZlcmVuY2UuIiwiRXZpZGVuY2UiOiJPbmUgb2YgMTAgcmV2aWV3IGZpbGVzIGhhZCBhIGJyb2tlbiByZWZlcmVuY2UgdG8gc3VwcGxpZXIgZXZpZGVuY2UuIiwiU2V2ZXJpdHkiOiJMb3ciLCJPd25lcklEIjoiUDAyIiwiRm91bmRPbiI6IjIwMjYtMTItMDgiLCJDb250YWlubWVudCI6IlJlcXVlc3QgYSBjb250cm9sbGVkIGNvcHkgYW5kIGtlZXAgdGhlIHJlY29yZCBvcGVuLiJ9LHsiRmluZGluZ0lEIjoiTkMwOSIsIkF1ZGl0SUQiOiJBVTA2IiwiUmVjYWxsSUQiOiJKUC00ODkiLCJTdW1tYXJ5IjoiV2VsZCBoaXN0b3J5IG1pc3NpbmcgZnJvbSBsb3QgZmlsZXMiLCJSZXF1aXJlbWVudCI6IldlbGQgcmVjb3JkIG11c3QgcmVmZXJlbmNlIGEgdmFsaWQgdG9vbCBoaXN0b3J5IGZvciB0aGUgbG90LiIsIkV2aWRlbmNlIjoiOSBvZiA2MCBzaW11bGF0ZWQgbG90IGZpbGVzIGxhY2sgdGhpcyBldmlkZW5jZS4gRXhhbXBsZXMgaW5jbHVkZSBMMDAzLCBMMDA1LCBMMDA4LiIsIlNldmVyaXR5IjoiSGlnaCIsIk93bmVySUQiOiJQMDIiLCJGb3VuZE9uIjoiMjAyNi0xMi0xNiIsIkNvbnRhaW5tZW50IjoiSG9sZCBpbmNvbXBsZXRlIGZpbGVzIGZvciBhIHRvb2xpbmcgZXZpZGVuY2UgY2hlY2suIn0seyJGaW5kaW5nSUQiOiJOQzEwIiwiQXVkaXRJRCI6IkFVMDYiLCJSZWNhbGxJRCI6IkpQLTU1NSIsIlN1bW1hcnkiOiJNYXRlcmlhbCByZWxlYXNlIGxhY2tzIHJldmlzaW9uIGV2aWRlbmNlIiwiUmVxdWlyZW1lbnQiOiJUaGUgbWF0ZXJpYWwgcmV2aXNpb24gbXVzdCBtYXRjaCB0aGUgYXBwcm92YWwgcmVnaXN0ZXIuIiwiRXZpZGVuY2UiOiI4IG9mIDYwIHNpbXVsYXRlZCBsb3QgZmlsZXMgbGFjayB0aGlzIGV2aWRlbmNlLiBFeGFtcGxlcyBpbmNsdWRlIEwwMDgsIEwwMTEsIEwwMTQuIiwiU2V2ZXJpdHkiOiJIaWdoIiwiT3duZXJJRCI6IlAwMiIsIkZvdW5kT24iOiIyMDI2LTEyLTE2IiwiQ29udGFpbm1lbnQiOiJFc2NhbGF0ZSB1bm1hdGNoZWQgbWF0ZXJpYWwgcmV2aXNpb25zIHRvIHN1cHBsaWVyIHF1YWxpdHkuIn0seyJGaW5kaW5nSUQiOiJOQzExIiwiQXVkaXRJRCI6IkFVMDYiLCJSZWNhbGxJRCI6IkpQLTU3OSIsIlN1bW1hcnkiOiJEZWJyaXMgY29udHJvbCBjaGVjayBjYW5ub3QgYmUgdHJhY2VkIiwiUmVxdWlyZW1lbnQiOiJBIGRvY3VtZW50ZWQgcHJvY2VzcyBjbGVhbmxpbmVzcyBjaGVjayBtdXN0IHJlZmVyZW5jZSB0aGUgbG90LiIsIkV2aWRlbmNlIjoiNiBvZiA2MCBzaW11bGF0ZWQgbG90IGZpbGVzIGxhY2sgdGhpcyBldmlkZW5jZS4gRXhhbXBsZXMgaW5jbHVkZSBMMDEzLCBMMDE3LCBMMDIzLiIsIlNldmVyaXR5IjoiSGlnaCIsIk93bmVySUQiOiJQMDIiLCJGb3VuZE9uIjoiMjAyNi0xMi0xNiIsIkNvbnRhaW5tZW50IjoiUm91dGUgbWlzc2luZyByZWNvcmRzIHRvIHRoZSBkZXNpZ25hdGVkIHF1YWxpdHkgcmV2aWV3ZXIuIn1dLCJJbnZlc3RpZ2F0aW9ucyI6W3siSW52ZXN0aWdhdGlvbklEIjoiUkMwMSIsIkZpbmRpbmdJRCI6Ik5DMDEiLCJBbmFseXN0SUQiOiJQMDYiLCJJbnZlc3RpZ2F0ZWRPbiI6IjIwMjYtMTAtMTYiLCJXaHkxIjoiVGhlIHByaW9yIG5vdGljZSB3YXMgbWlzc2VkLiIsIldoeTIiOiJTdGFmZiBzZWFyY2hlZCBieSBhbGVydCBudW1iZXIuIiwiV2h5MyI6IkVhY2ggbmV3IGFsZXJ0IGhhcyBhIG5ldyBudW1iZXIuIiwiV2h5NCI6Ik1vZGVscyB3ZXJlIHN0b3JlZCBhcyBjb21iaW5lZCB0ZXh0LiIsIldoeTUiOiJUaGUgcmV2aWV3IGZvcm0gbGFja2VkIGEgbW9kZWwgaW5kZXguIiwiQ2F1c2UiOiJTY3JlZW5pbmcgcmVsaWVkIG9uIG5vdGljZSBJRCB3aXRob3V0IGEgbW9kZWwtbGV2ZWwgY29tcGFyaXNvbi4iLCJQcm9vZiI6IlRlc3QgcmVwcm9kdWN0aW9uIG9uIGFsbCAxMiBub3RpY2VzLCB0d28gbWF0Y2hlcyBhZnRlciBzcGxpdHRpbmcgbW9kZWwgY29kZXMuIiwiQ29uY2x1c2lvbiI6IkNvbmZpcm1lZCJ9LHsiSW52ZXN0aWdhdGlvbklEIjoiUkMwMiIsIkZpbmRpbmdJRCI6Ik5DMDIiLCJBbmFseXN0SUQiOiJQMDIiLCJJbnZlc3RpZ2F0ZWRPbiI6IjIwMjYtMTAtMTgiLCJXaHkxIjoiQW4gZXhwYW5zaW9uIHdhcyBjb3VudGVkIHNlcGFyYXRlbHkuIiwiV2h5MiI6IkEgbmV3IHJlY29yZCB3YXMgb3BlbmVkLiIsIldoeTMiOiJObyBvcmlnaW5hbCBhbGVydCB3YXMgc2VsZWN0ZWQuIiwiV2h5NCI6IlRoZSBmb3JtIGxhY2tlZCBhIHBhcmVudCBmaWVsZC4iLCJXaHk1IjoiVGhlIGNoZWNrbGlzdCBkaWQgbm90IGNvdmVyIGV4cGFuc2lvbnMuIiwiQ2F1c2UiOiJUaGUgaW50YWtlIGZvcm0gaGFkIG5vIHBhcmVudCBsaW5rIGZvciBleHBhbmRlZCByZWNhbGxzLiIsIlByb29mIjoiRGVtbyBhbGVydCBpbnNwZWN0aW9uIGFuZCBjb21wYXJpc29uIHdpdGggdGhlIHNvdXJjZSBleHBhbnNpb24uIiwiQ29uY2x1c2lvbiI6IkNvbmZpcm1lZCJ9LHsiSW52ZXN0aWdhdGlvbklEIjoiUkMwMyIsIkZpbmRpbmdJRCI6Ik5DMDMiLCJBbmFseXN0SUQiOiJQMDMiLCJJbnZlc3RpZ2F0ZWRPbiI6IjIwMjYtMTEtMDYiLCJXaHkxIjoiU2VyaWFscyB3ZXJlIG1pc3NpbmcuIiwiV2h5MiI6Ik9wZXJhdG9ycyBza2lwcGVkIHRoZSBzZXJpYWwgYm94LiIsIldoeTMiOiJTYXZpbmcgd2FzIGFsbG93ZWQgd2l0aG91dCBpdC4iLCJXaHk0IjoiVGhlIGltcG9ydCBjaGVja2VkIG1vZGVsIG9ubHkuIiwiV2h5NSI6IlRoZSByZXBsYWNlbWVudCBwYXRoIGxhY2tlZCBhIHNlcmlhbCB2YWxpZGF0aW9uIHJ1bGUuIiwiQ2F1c2UiOiJUaGUgcmVwbGFjZW1lbnQgZm9ybSBhbGxvd2VkIGJsYW5rIHNlcmlhbCBudW1iZXJzLiIsIlByb29mIjoiU2l4IHRlc3QgcmVjb3JkcyB3ZXJlIGFjY2VwdGVkIHdpdGhvdXQgc2VyaWFscyBpbiB0aGUgb2xkIGZvcm0uIiwiQ29uY2x1c2lvbiI6IkNvbmZpcm1lZCJ9LHsiSW52ZXN0aWdhdGlvbklEIjoiUkMwNCIsIkZpbmRpbmdJRCI6Ik5DMDQiLCJBbmFseXN0SUQiOiJQMDQiLCJJbnZlc3RpZ2F0ZWRPbiI6IjIwMjYtMTEtMDkiLCJXaHkxIjoiU2VyaWFsIGNvbmZpcm1hdGlvbiB3YXMgYWJzZW50LiIsIldoeTIiOiJSZXZpZXdlcnMgcmVsaWVkIG9uIGRhdGVzLiIsIldoeTMiOiJUaGUgcmV2aWV3IHNjcmVlbiBkaXNwbGF5ZWQgZGF0ZXMgZmlyc3QuIiwiV2h5NCI6IlRoZSBpbnN0cnVjdGlvbiBkZXNjcmliZWQgb25seSBkYXRlIG1hdGNoaW5nLiIsIldoeTUiOiJObyBvbmUgdGVzdGVkIHRoZSBzZXJpYWwgZXhjZXB0aW9uIGR1cmluZyBzaWduLW9mZi4iLCJDYXVzZSI6Ikluc3RydWN0aW9ucyBvbWl0dGVkIHNlcmlhbCBleGNlcHRpb25zLiIsIlByb29mIjoiVHJhaW5pbmcgY29weSBjb21wYXJlZCB3aXRoIGZvdXIgc2ltdWxhdGVkIHJldmlldyBsb2dzLiIsIkNvbmNsdXNpb24iOiJDb25maXJtZWQifSx7IkludmVzdGlnYXRpb25JRCI6IlJDMDUiLCJGaW5kaW5nSUQiOiJOQzA1IiwiQW5hbHlzdElEIjoiUDA1IiwiSW52ZXN0aWdhdGVkT24iOiIyMDI2LTExLTI2IiwiV2h5MSI6IlN3ZWxsaW5nIGNhc2VzIGVudGVyZWQgZ2VuZXJhbCByZXR1cm5zLiIsIldoeTIiOiJBZ2VudHMgY2hvc2UgdGhlIG5lYXJlc3QgYXZhaWxhYmxlIGNvZGUuIiwiV2h5MyI6IlRoZSBmb3JtIGhhZCBubyBzd2VsbGluZyBjb2RlLiIsIldoeTQiOiJUaGUgY29kZSBsaXN0IGNvdmVyZWQgb25seSBvcmRlciBwcm9ibGVtcy4iLCJXaHk1IjoiUXVhbGl0eSBoYWQgbm8gb3duZXIgZm9yIHN5bXB0b20gbWFwcGluZy4iLCJDYXVzZSI6IlRoZSBzZXJ2aWNlIGZvcm0gbGFja2VkIGEgc3BlY2lmaWMgc3dlbGxpbmcgY29kZS4iLCJQcm9vZiI6IlJlcHJvZHVjZWQgb24gdGhlIHNhbXBsZSBmb3JtIGFuZCByZWNvbmNpbGVkIGZpdmUgbmFycmF0aXZlcy4iLCJDb25jbHVzaW9uIjoiQ29uZmlybWVkIn0seyJJbnZlc3RpZ2F0aW9uSUQiOiJSQzA2IiwiRmluZGluZ0lEIjoiTkMwNiIsIkFuYWx5c3RJRCI6IlAwNSIsIkludmVzdGlnYXRlZE9uIjoiMjAyNi0xMi0wMSIsIldoeTEiOiJFc2NhbGF0aW9uIHRpbWVzIHdlcmUgbWlzc2luZy4iLCJXaHkyIjoiVGhlIHJldGFpbGVyIGltcG9ydCBvbWl0dGVkIHRoZSBmaWVsZC4iLCJXaHkzIjoiVGhlIHNvdXJjZSB1c2VzIGFub3RoZXIgY29sdW1uIG5hbWUuIiwiV2h5NCI6IlRoZSBtYXBwaW5nIG1heSBiZSBvdXQgb2YgZGF0ZS4iLCJXaHk1IjoiRmVlZCByZXZpc2lvbnMgbWF5IGxhY2sgdmFsaWRhdGlvbi4iLCJDYXVzZSI6IkEgY2hhbmdlIGluIHRoZSByZXRhaWxlciBmZWVkIG1heSBoYXZlIGJyb2tlbiB0aGUgbWFwcGluZy4iLCJQcm9vZiI6IkNvbXBhcmUgdGhyZWUgb3JpZ2luYWwgcm93cyB3aXRoIG1hcHBpbmcgaGlzdG9yeSBiZWZvcmUgY29uZmlybWluZy4iLCJDb25jbHVzaW9uIjoiSHlwb3RoZXNpcyJ9LHsiSW52ZXN0aWdhdGlvbklEIjoiUkMwNyIsIkZpbmRpbmdJRCI6Ik5DMDciLCJBbmFseXN0SUQiOiJQMDEiLCJJbnZlc3RpZ2F0ZWRPbiI6IjIwMjYtMTItMDkiLCJXaHkxIjoiT3duZXJzIGFwcHJvdmVkIHRoZWlyIG93biB3b3JrLiIsIldoeTIiOiJUaGUgZm9ybSBhY2NlcHRlZCB0aGUgc2FtZSBwZXJzb24uIiwiV2h5MyI6Ik9ubHkgbm9uZW1wdHkgdmFsdWVzIHdlcmUgY2hlY2tlZC4iLCJXaHk0IjoiTm8gcm9sZSBjb21wYXJpc29uIHdhcyBzcGVjaWZpZWQuIiwiV2h5NSI6IlRoZSBzaWduLW9mZiB0ZXN0IG9taXR0ZWQgc2VsZi1hcHByb3ZhbC4iLCJDYXVzZSI6Ik5vIGNvbnRyb2wgc2VwYXJhdGVkIGFjdGlvbiBvd25lcnNoaXAgZnJvbSByZXZpZXcuIiwiUHJvb2YiOiJUd28gc2VlZGVkIGNhc2VzIHJlcHJvZHVjZWQgdGhlIGlzc3VlIGluIHRoZSBvbGQgcmV2aWV3IGZvcm0uIiwiQ29uY2x1c2lvbiI6IkNvbmZpcm1lZCJ9LHsiSW52ZXN0aWdhdGlvbklEIjoiUkMwOSIsIkZpbmRpbmdJRCI6Ik5DMDkiLCJBbmFseXN0SUQiOiJQMDQiLCJJbnZlc3RpZ2F0ZWRPbiI6IjIwMjYtMTItMTciLCJXaHkxIjoiVGhlIHJldmlldyBsYWNrZWQgdG9vbCBoaXN0b3J5LiIsIldoeTIiOiJPbmx5IGZpbmFsIGNlcnRpZmljYXRpb24gd2FzIHJlcXVlc3RlZC4iLCJXaHkzIjoiVGhlIHJlcXVlc3Qgb21pdHRlZCB0aGUgdG9vbGluZyBsb2cuIiwiV2h5NCI6IlRoZSBjb250cm9sIHBsYW4gbWF5IG9taXQgdG9vbC1saWZlIGNoZWNrcy4iLCJXaHk1IjoiU3VwcGxpZXIgb25ib2FyZGluZyBtYXkgbGFjayBhIHRvb2wtY29udHJvbCBvd25lci4iLCJDYXVzZSI6IlRoZSBzdXBwbGllciBjaGVja2xpc3QgbWF5IG9taXQgdG9vbCBoaXN0b3J5LiIsIlByb29mIjoiQ29tcGFyZSBwdXJjaGFzZSByZXF1aXJlbWVudHMsIHRvb2wgbG9ncyBhbmQgbmluZSBhZmZlY3RlZCBmaWxlcy4gVGVzdCBvbmUgY29tcGxldGUgbG90IGZvciBjb250cmFzdC4iLCJDb25jbHVzaW9uIjoiSHlwb3RoZXNpcyJ9LHsiSW52ZXN0aWdhdGlvbklEIjoiUkMxMCIsIkZpbmRpbmdJRCI6Ik5DMTAiLCJBbmFseXN0SUQiOiJQMDQiLCJJbnZlc3RpZ2F0ZWRPbiI6IjIwMjYtMTItMTciLCJXaHkxIjoiVGhlIGZpbGUgaGFkIG5vIGFwcHJvdmVkIHJldmlzaW9uIG1hdGNoLiIsIldoeTIiOiJUaGUgZm9ybSBhY2NlcHRlZCBhIGNlcnRpZmljYXRlIGFsb25lLiIsIldoeTMiOiJJdCBkaWQgbm90IGNvbXBhcmUgcmV2aXNpb24gSURzLiIsIldoeTQiOiJUaGUgc3VwcGxpZXIgY2hhbmdlIHByb2Nlc3MgbWF5IGJlIHNlcGFyYXRlLiIsIldoeTUiOiJDaGFuZ2UgYXBwcm92YWwgbWF5IGxhY2sgYSByZWNlaXZpbmcgY2hlY2suIiwiQ2F1c2UiOiJTdXBwbGllciBjaGFuZ2VzIG1heSBieXBhc3MgdGhlIHJlY2VpdmluZyByZXZpZXcuIiwiUHJvb2YiOiJSZWNvbmNpbGUgdGhlIGVpZ2h0IGZsYWdnZWQgcmVjb3JkcyB3aXRoIGFwcHJvdmVkIGNoYW5nZXMgYW5kIGFjdHVhbCBtYXRlcmlhbCByZXZpc2lvbnMuIiwiQ29uY2x1c2lvbiI6Ikh5cG90aGVzaXMifSx7IkludmVzdGlnYXRpb25JRCI6IlJDMTEiLCJGaW5kaW5nSUQiOiJOQzExIiwiQW5hbHlzdElEIjoiUDA0IiwiSW52ZXN0aWdhdGVkT24iOiIyMDI2LTEyLTE3IiwiV2h5MSI6IkEgcmVjZWlwdCBsYWNrZWQgdGhlIGNoZWNrIHJlY29yZC4iLCJXaHkyIjoiT25seSBhbiBvdmVyYWxsIHByb2Nlc3Mgc2lnbm9mZiB3YXMgYXR0YWNoZWQuIiwiV2h5MyI6IlRoZSBwcm9jZXNzIGZvcm0gbWF5IGxhY2sgYSBsb3Qga2V5LiIsIldoeTQiOiJSZXBvcnRzIG1heSBiZSBzdG9yZWQgYnkgc2hpZnQuIiwiV2h5NSI6IlRoZSB0cmFuc2ZlciBzcGVjaWZpY2F0aW9uIG1heSBub3QgcmVxdWlyZSBsb3QgbGlua2FnZS4iLCJDYXVzZSI6IkNsZWFuaW5nIHJlY29yZHMgbWF5IGJlIGluZGV4ZWQgYnkgc2hpZnQgYWxvbmUuIiwiUHJvb2YiOiJDb21wYXJlIHNoaWZ0IGxvZ3MsIGxvdCBnZW5lYWxvZ3kgYW5kIHNpeCBhZmZlY3RlZCBmaWxlcy4gVGVzdCB3aGV0aGVyIGEgdmFsaWQgcmVjb3JkIGV4aXN0cyB1bmRlciBhIGRpZmZlcmVudCBrZXkuIiwiQ29uY2x1c2lvbiI6Ikh5cG90aGVzaXMifV0sIkFjdGlvbnMiOlt7IkFjdGlvbklEIjoiQ0EwMSIsIkZpbmRpbmdJRCI6Ik5DMDEiLCJLaW5kIjoiQ29ycmVjdGl2ZSIsIk93bmVySUQiOiJQMDYiLCJUYXNrIjoiQ29tcGFyZSBzZXBhcmF0ZSBtb2RlbCBjb2RlcyBhY3Jvc3Mgbm90aWNlcyBhdCBpbnRha2UuIiwiQXNzaWduZWRPbiI6IjIwMjYtMTAtMTYiLCJUYXJnZXREYXRlIjoiMjAyNi0xMC0zMCIsIlN0YWdlIjoiVmVyaWZpZWQiLCJDb21wbGV0ZWRPbiI6IjIwMjYtMTAtMjUiLCJFdmlkZW5jZSI6IkRlbW8gaW5kZXggdjIgYW5kIHNhbXBsZSBjb21wYXJpc29uIiwiUmV2aWV3ZXJJRCI6IlAwMSIsIlZlcmlmaWVkT24iOiIyMDI2LTEwLTI4IiwiRWZmZWN0aXZlbmVzcyI6IkJvdGggcmVwZWF0IGNvZGVzIGRldGVjdGVkIGluIHRoZSBvcmlnaW5hbCAxMiBVUyBub3RpY2VzLiJ9LHsiQWN0aW9uSUQiOiJDQTAyIiwiRmluZGluZ0lEIjoiTkMwMiIsIktpbmQiOiJDb3JyZWN0aXZlIiwiT3duZXJJRCI6IlAwMiIsIlRhc2siOiJMaW5rIGV2ZXJ5IGV4cGFuZGVkIG5vdGljZSB0byB0aGUgb3JpZ2luYWwgcmVjb3JkLiIsIkFzc2lnbmVkT24iOiIyMDI2LTEwLTE4IiwiVGFyZ2V0RGF0ZSI6IjIwMjYtMTEtMDIiLCJTdGFnZSI6IlZlcmlmaWVkIiwiQ29tcGxldGVkT24iOiIyMDI2LTEwLTMxIiwiRXZpZGVuY2UiOiJEZW1vIHJlZ2lzdGVyIGFuZCBwYXJlbnQtbGluayB0ZXN0IiwiUmV2aWV3ZXJJRCI6IlAwMSIsIlZlcmlmaWVkT24iOiIyMDI2LTExLTA1IiwiRWZmZWN0aXZlbmVzcyI6IlRoZSBzYW1wbGUgZXhwYW5zaW9uIHJldGFpbnMgaXRzIHBhcmVudCBJRCBhZnRlciBpbXBvcnQuIn0seyJBY3Rpb25JRCI6IkNBMDMiLCJGaW5kaW5nSUQiOiJOQzAzIiwiS2luZCI6IkNvcnJlY3RpdmUiLCJPd25lcklEIjoiUDAzIiwiVGFzayI6IlJlcXVpcmUgYSBzZXJpYWwgbnVtYmVyIG9uIHJlcGxhY2VtZW50IHJlY2VpcHRzLiIsIkFzc2lnbmVkT24iOiIyMDI2LTExLTA2IiwiVGFyZ2V0RGF0ZSI6IjIwMjYtMTItMDEiLCJTdGFnZSI6IkluIHByb2dyZXNzIiwiQ29tcGxldGVkT24iOiIiLCJFdmlkZW5jZSI6IiIsIlJldmlld2VySUQiOiIiLCJWZXJpZmllZE9uIjoiIiwiRWZmZWN0aXZlbmVzcyI6IiJ9LHsiQWN0aW9uSUQiOiJDQTA0IiwiRmluZGluZ0lEIjoiTkMwMyIsIktpbmQiOiJQcmV2ZW50aXZlIiwiT3duZXJJRCI6IlAwNiIsIlRhc2siOiJBZGQgYSBkYWlseSBsaXN0IG9mIHJlY29yZHMgd2l0aCBtaXNzaW5nIHNlcmlhbHMuIiwiQXNzaWduZWRPbiI6IjIwMjYtMTEtMDYiLCJUYXJnZXREYXRlIjoiMjAyNi0xMi0yMiIsIlN0YWdlIjoiT3BlbiIsIkNvbXBsZXRlZE9uIjoiIiwiRXZpZGVuY2UiOiIiLCJSZXZpZXdlcklEIjoiIiwiVmVyaWZpZWRPbiI6IiIsIkVmZmVjdGl2ZW5lc3MiOiIifSx7IkFjdGlvbklEIjoiQ0EwNSIsIkZpbmRpbmdJRCI6Ik5DMDQiLCJLaW5kIjoiQ29ycmVjdGl2ZSIsIk93bmVySUQiOiJQMDQiLCJUYXNrIjoiQWRkIGEgc2VwYXJhdGUgc2VyaWFsIGNoZWNrIHRvIHRoZSByZWxlYXNlIGNoZWNrbGlzdC4iLCJBc3NpZ25lZE9uIjoiMjAyNi0xMS0wOSIsIlRhcmdldERhdGUiOiIyMDI2LTEyLTEyIiwiU3RhZ2UiOiJBd2FpdGluZyByZXZpZXciLCJDb21wbGV0ZWRPbiI6IjIwMjYtMTItMDkiLCJFdmlkZW5jZSI6IlJldmlzZWQgY2hlY2tsaXN0IHYzLCB0cmFpbmluZyBsb2cgVDE0IiwiUmV2aWV3ZXJJRCI6IlAwMSIsIlZlcmlmaWVkT24iOiIiLCJFZmZlY3RpdmVuZXNzIjoiIn0seyJBY3Rpb25JRCI6IkNBMDYiLCJGaW5kaW5nSUQiOiJOQzA1IiwiS2luZCI6IkNvcnJlY3RpdmUiLCJPd25lcklEIjoiUDA1IiwiVGFzayI6IkFkZCBhIHN3ZWxsaW5nIGNvZGUgYW5kIHJlY29kZSBmaXZlIHNhbXBsZWQgcmV0dXJucy4iLCJBc3NpZ25lZE9uIjoiMjAyNi0xMS0yNiIsIlRhcmdldERhdGUiOiIyMDI2LTEyLTEwIiwiU3RhZ2UiOiJWZXJpZmllZCIsIkNvbXBsZXRlZE9uIjoiMjAyNi0xMi0wMiIsIkV2aWRlbmNlIjoiUmV2aXNlZCBjb2RlIGxpc3QgYW5kIHRlc3QgcmV0dXJuIHJlZ2lzdGVyIiwiUmV2aWV3ZXJJRCI6IlAwMSIsIlZlcmlmaWVkT24iOiIyMDI2LTEyLTA4IiwiRWZmZWN0aXZlbmVzcyI6IkZpdmUgb3V0IG9mIGZpdmUgc2FtcGxlIHJldHVybnMgYXJlIHZpc2libGUgaW4gdGhlIHF1YWxpdHkgcXVldWUuIn0seyJBY3Rpb25JRCI6IkNBMDciLCJGaW5kaW5nSUQiOiJOQzA1IiwiS2luZCI6IlByZXZlbnRpdmUiLCJPd25lcklEIjoiUDAyIiwiVGFzayI6IlJldmlldyBzeW1wdG9tIGNvZGVzIG1vbnRobHkgd2l0aCBzZXJ2aWNlIGFuZCBzdXBwbGllciBxdWFsaXR5LiIsIkFzc2lnbmVkT24iOiIyMDI2LTExLTI4IiwiVGFyZ2V0RGF0ZSI6IjIwMjYtMTItMjciLCJTdGFnZSI6IkluIHByb2dyZXNzIiwiQ29tcGxldGVkT24iOiIiLCJFdmlkZW5jZSI6IiIsIlJldmlld2VySUQiOiIiLCJWZXJpZmllZE9uIjoiIiwiRWZmZWN0aXZlbmVzcyI6IiJ9LHsiQWN0aW9uSUQiOiJDQTA4IiwiRmluZGluZ0lEIjoiTkMwNiIsIktpbmQiOiJJbnZlc3RpZ2F0aW9uIiwiT3duZXJJRCI6IlAwNiIsIlRhc2siOiJDb21wYXJlIHJldGFpbGVyIGZlZWQgY29sdW1ucyB3aXRoIHRoZSBlc2NhbGF0aW9uIG1hcHBpbmcuIiwiQXNzaWduZWRPbiI6IjIwMjYtMTItMDEiLCJUYXJnZXREYXRlIjoiMjAyNi0xMi0xNSIsIlN0YWdlIjoiT3BlbiIsIkNvbXBsZXRlZE9uIjoiIiwiRXZpZGVuY2UiOiIiLCJSZXZpZXdlcklEIjoiIiwiVmVyaWZpZWRPbiI6IiIsIkVmZmVjdGl2ZW5lc3MiOiIifSx7IkFjdGlvbklEIjoiQ0EwOSIsIkZpbmRpbmdJRCI6Ik5DMDciLCJLaW5kIjoiQ29ycmVjdGl2ZSIsIk93bmVySUQiOiJQMDYiLCJUYXNrIjoiQmxvY2sgc2VsZi1hcHByb3ZhbCBpbiB0aGUgY29ycmVjdGl2ZSBhY3Rpb24gd29ya2Zsb3cuIiwiQXNzaWduZWRPbiI6IjIwMjYtMTItMDkiLCJUYXJnZXREYXRlIjoiMjAyNi0xMi0yMSIsIlN0YWdlIjoiQXdhaXRpbmcgcmV2aWV3IiwiQ29tcGxldGVkT24iOiIyMDI2LTEyLTE0IiwiRXZpZGVuY2UiOiJOZWdhdGl2ZSB0ZXN0IGxvZyBRLTEyIGFuZCByZXZpc2VkIHZhbGlkYXRpb24iLCJSZXZpZXdlcklEIjoiUDAxIiwiVmVyaWZpZWRPbiI6IiIsIkVmZmVjdGl2ZW5lc3MiOiIifSx7IkFjdGlvbklEIjoiQ0ExMCIsIkZpbmRpbmdJRCI6Ik5DMDciLCJLaW5kIjoiQ29ycmVjdGl2ZSIsIk93bmVySUQiOiJQMDEiLCJUYXNrIjoiSW5kZXBlbmRlbnRseSByZXZpZXcgdGhlIHR3byByZW9wZW5lZCByZWNvcmRzLiIsIkFzc2lnbmVkT24iOiIyMDI2LTEyLTA5IiwiVGFyZ2V0RGF0ZSI6IjIwMjYtMTItMTciLCJTdGFnZSI6IkluIHByb2dyZXNzIiwiQ29tcGxldGVkT24iOiIiLCJFdmlkZW5jZSI6IiIsIlJldmlld2VySUQiOiIiLCJWZXJpZmllZE9uIjoiIiwiRWZmZWN0aXZlbmVzcyI6IiJ9LHsiQWN0aW9uSUQiOiJDQTExIiwiRmluZGluZ0lEIjoiTkMwOCIsIktpbmQiOiJJbnZlc3RpZ2F0aW9uIiwiT3duZXJJRCI6IlAwMiIsIlRhc2siOiJMb2NhdGUgdGhlIG9yaWdpbmFsIHN1cHBsaWVyIHJlY29yZCBhbmQgdHJhY2UgdGhlIGJyb2tlbiBsaW5rLiIsIkFzc2lnbmVkT24iOiIyMDI2LTEyLTA4IiwiVGFyZ2V0RGF0ZSI6IjIwMjYtMTItMjMiLCJTdGFnZSI6Ik9wZW4iLCJDb21wbGV0ZWRPbiI6IiIsIkV2aWRlbmNlIjoiIiwiUmV2aWV3ZXJJRCI6IiIsIlZlcmlmaWVkT24iOiIiLCJFZmZlY3RpdmVuZXNzIjoiIn0seyJBY3Rpb25JRCI6IkNBMTIiLCJGaW5kaW5nSUQiOiJOQzA0IiwiS2luZCI6IlByZXZlbnRpdmUiLCJPd25lcklEIjoiUDAzIiwiVGFzayI6IkNoZWNrIHRoZSBuZXh0IDIwIGVsaWdpYmxlIHJlY2VpcHQgcmVjb3JkcyBmb3Igc2VyaWFsIGV2aWRlbmNlLiIsIkFzc2lnbmVkT24iOiIyMDI2LTExLTEwIiwiVGFyZ2V0RGF0ZSI6IjIwMjYtMTItMjkiLCJTdGFnZSI6Ik9wZW4iLCJDb21wbGV0ZWRPbiI6IiIsIkV2aWRlbmNlIjoiIiwiUmV2aWV3ZXJJRCI6IiIsIlZlcmlmaWVkT24iOiIiLCJFZmZlY3RpdmVuZXNzIjoiIn0seyJBY3Rpb25JRCI6IkNBMTMiLCJGaW5kaW5nSUQiOiJOQzA5IiwiS2luZCI6IkludmVzdGlnYXRpb24iLCJPd25lcklEIjoiUDAyIiwiVGFzayI6IlJlY29uY2lsZSB0b29sIGxvZ3MgdG8gdGhlIG5pbmUgZmxhZ2dlZCBmaWxlcy4gUmV0YWluIG9uZSBtYXRjaGVkIGNvbXBhcmlzb24uIiwiQXNzaWduZWRPbiI6IjIwMjYtMTItMTgiLCJUYXJnZXREYXRlIjoiMjAyNi0xMi0yMSIsIlN0YWdlIjoiT3BlbiIsIkNvbXBsZXRlZE9uIjoiIiwiRXZpZGVuY2UiOiIiLCJSZXZpZXdlcklEIjoiUDAxIiwiVmVyaWZpZWRPbiI6IiIsIkVmZmVjdGl2ZW5lc3MiOiIifSx7IkFjdGlvbklEIjoiQ0ExNCIsIkZpbmRpbmdJRCI6Ik5DMDkiLCJLaW5kIjoiQ29ycmVjdGl2ZSIsIk93bmVySUQiOiJQMDQiLCJUYXNrIjoiSWYgY29uZmlybWVkLCByZXF1aXJlIGEgdHJhY2VhYmxlIHRvb2wgaGlzdG9yeS4gQ2hhbGxlbmdlIHdpdGggYSBtaXNzaW5nIHJlZmVyZW5jZS4iLCJBc3NpZ25lZE9uIjoiMjAyNi0xMi0xOCIsIlRhcmdldERhdGUiOiIyMDI3LTAxLTA0IiwiU3RhZ2UiOiJPcGVuIiwiQ29tcGxldGVkT24iOiIiLCJFdmlkZW5jZSI6IiIsIlJldmlld2VySUQiOiJQMDEiLCJWZXJpZmllZE9uIjoiIiwiRWZmZWN0aXZlbmVzcyI6IiJ9LHsiQWN0aW9uSUQiOiJDQTE1IiwiRmluZGluZ0lEIjoiTkMxMCIsIktpbmQiOiJJbnZlc3RpZ2F0aW9uIiwiT3duZXJJRCI6IlAwMiIsIlRhc2siOiJDb21wYXJlIHRoZSBlaWdodCBmaWxlcyB3aXRoIHN1cHBsaWVyIGNoYW5nZSBhcHByb3ZhbHMuIERvY3VtZW50IGFueSBmYWxzZSBzaWduYWxzLiIsIkFzc2lnbmVkT24iOiIyMDI2LTEyLTE4IiwiVGFyZ2V0RGF0ZSI6IjIwMjYtMTItMjEiLCJTdGFnZSI6Ik9wZW4iLCJDb21wbGV0ZWRPbiI6IiIsIkV2aWRlbmNlIjoiIiwiUmV2aWV3ZXJJRCI6IlAwMSIsIlZlcmlmaWVkT24iOiIiLCJFZmZlY3RpdmVuZXNzIjoiIn0seyJBY3Rpb25JRCI6IkNBMTYiLCJGaW5kaW5nSUQiOiJOQzEwIiwiS2luZCI6IkNvcnJlY3RpdmUiLCJPd25lcklEIjoiUDA2IiwiVGFzayI6IklmIGNvbmZpcm1lZCwgYmxvY2sgbWlzc2luZyByZXZpc2lvbiBldmlkZW5jZSBhbmQgcmV0ZXN0IGEgcmVqZWN0ZWQgY2hhbmdlLiIsIkFzc2lnbmVkT24iOiIyMDI2LTEyLTE4IiwiVGFyZ2V0RGF0ZSI6IjIwMjctMDEtMDUiLCJTdGFnZSI6Ik9wZW4iLCJDb21wbGV0ZWRPbiI6IiIsIkV2aWRlbmNlIjoiIiwiUmV2aWV3ZXJJRCI6IlAwMSIsIlZlcmlmaWVkT24iOiIiLCJFZmZlY3RpdmVuZXNzIjoiIn0seyJBY3Rpb25JRCI6IkNBMTciLCJGaW5kaW5nSUQiOiJOQzExIiwiS2luZCI6IkludmVzdGlnYXRpb24iLCJPd25lcklEIjoiUDAzIiwiVGFzayI6IkxvY2F0ZSBldmlkZW5jZSBmb3Igc2l4IGNoZWNrcyBhbmQgdmVyaWZ5IHRoZSBzaGlmdC10by1sb3QgbGluay4iLCJBc3NpZ25lZE9uIjoiMjAyNi0xMi0xOCIsIlRhcmdldERhdGUiOiIyMDI2LTEyLTIyIiwiU3RhZ2UiOiJPcGVuIiwiQ29tcGxldGVkT24iOiIiLCJFdmlkZW5jZSI6IiIsIlJldmlld2VySUQiOiJQMDEiLCJWZXJpZmllZE9uIjoiIiwiRWZmZWN0aXZlbmVzcyI6IiJ9LHsiQWN0aW9uSUQiOiJDQTE4IiwiRmluZGluZ0lEIjoiTkMxMSIsIktpbmQiOiJDb3JyZWN0aXZlIiwiT3duZXJJRCI6IlAwNCIsIlRhc2siOiJJZiBjb25maXJtZWQsIHJlcXVpcmUgdGhlIGNoZWNrIHJlZmVyZW5jZSBwZXIgbG90IGFuZCB0ZXN0IGEgbWlzc2luZyByZWZlcmVuY2UuIiwiQXNzaWduZWRPbiI6IjIwMjYtMTItMTgiLCJUYXJnZXREYXRlIjoiMjAyNy0wMS0wNiIsIlN0YWdlIjoiT3BlbiIsIkNvbXBsZXRlZE9uIjoiIiwiRXZpZGVuY2UiOiIiLCJSZXZpZXdlcklEIjoiUDAxIiwiVmVyaWZpZWRPbiI6IiIsIkVmZmVjdGl2ZW5lc3MiOiIifV0sIkxvdHMiOlt7IkxvdElEIjoiTDAwMSIsIldlZWtObyI6MSwiU3VwcGxpZXIiOiJBc3RlciIsIlVuaXRzIjoyNzUsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMDIiLCJXZWVrTm8iOjEsIlN1cHBsaWVyIjoiQ2VkYXIiLCJVbml0cyI6MTc1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDAzIiwiV2Vla05vIjoxLCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjMwMCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiR2FwIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMDQiLCJXZWVrTm8iOjEsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6MjAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDA1IiwiV2Vla05vIjoxLCJTdXBwbGllciI6IkNlZGFyIiwiVW5pdHMiOjEwMCwiQ2VydGlmaWNhdGUiOiJHYXAiLCJUcmFjZSI6Ik9LIiwiV2VsZCI6IkdhcCIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDA2IiwiV2Vla05vIjoxLCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjIyNSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiR2FwIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMDciLCJXZWVrTm8iOjEsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6MTI1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDA4IiwiV2Vla05vIjoxLCJTdXBwbGllciI6IkNlZGFyIiwiVW5pdHMiOjI1MCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiR2FwIiwiTWF0ZXJpYWwiOiJHYXAiLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDA5IiwiV2Vla05vIjoxLCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjE1MCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAxMCIsIldlZWtObyI6MSwiU3VwcGxpZXIiOiJBc3RlciIsIlVuaXRzIjoyNzUsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMTEiLCJXZWVrTm8iOjIsIlN1cHBsaWVyIjoiQ2VkYXIiLCJVbml0cyI6MTc1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiR2FwIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAxMiIsIldlZWtObyI6MiwiU3VwcGxpZXIiOiJCaXJjaCIsIlVuaXRzIjozMDAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMTMiLCJXZWVrTm8iOjIsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6MjAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJHYXAifSx7IkxvdElEIjoiTDAxNCIsIldlZWtObyI6MiwiU3VwcGxpZXIiOiJDZWRhciIsIlVuaXRzIjoxMDAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6IkdhcCIsIk1hdGVyaWFsIjoiR2FwIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAxNSIsIldlZWtObyI6MiwiU3VwcGxpZXIiOiJCaXJjaCIsIlVuaXRzIjoyMjUsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMTYiLCJXZWVrTm8iOjIsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6MTI1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDE3IiwiV2Vla05vIjoyLCJTdXBwbGllciI6IkNlZGFyIiwiVW5pdHMiOjI1MCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiR2FwIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJHYXAiLCJEZWJyaXMiOiJHYXAifSx7IkxvdElEIjoiTDAxOCIsIldlZWtObyI6MiwiU3VwcGxpZXIiOiJCaXJjaCIsIlVuaXRzIjoxNTAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMTkiLCJXZWVrTm8iOjIsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6Mjc1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDIwIiwiV2Vla05vIjoyLCJTdXBwbGllciI6IkNlZGFyIiwiVW5pdHMiOjE3NSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAyMSIsIldlZWtObyI6MywiU3VwcGxpZXIiOiJCaXJjaCIsIlVuaXRzIjozMDAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMjIiLCJXZWVrTm8iOjMsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6MjAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJHYXAiLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAyMyIsIldlZWtObyI6MywiU3VwcGxpZXIiOiJDZWRhciIsIlVuaXRzIjoxMDAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6IkdhcCJ9LHsiTG90SUQiOiJMMDI0IiwiV2Vla05vIjozLCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjIyNSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAyNSIsIldlZWtObyI6MywiU3VwcGxpZXIiOiJBc3RlciIsIlVuaXRzIjoxMjUsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMjYiLCJXZWVrTm8iOjMsIlN1cHBsaWVyIjoiQ2VkYXIiLCJVbml0cyI6MjUwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDI3IiwiV2Vla05vIjozLCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjE1MCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAyOCIsIldlZWtObyI6MywiU3VwcGxpZXIiOiJBc3RlciIsIlVuaXRzIjoyNzUsIkNlcnRpZmljYXRlIjoiR2FwIiwiVHJhY2UiOiJHYXAiLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAyOSIsIldlZWtObyI6MywiU3VwcGxpZXIiOiJDZWRhciIsIlVuaXRzIjoxNzUsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMzAiLCJXZWVrTm8iOjMsIlN1cHBsaWVyIjoiQmlyY2giLCJVbml0cyI6MzAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDMxIiwiV2Vla05vIjo0LCJTdXBwbGllciI6IkFzdGVyIiwiVW5pdHMiOjIwMCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAzMiIsIldlZWtObyI6NCwiU3VwcGxpZXIiOiJDZWRhciIsIlVuaXRzIjoxMDAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJHYXAiLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDMzIiwiV2Vla05vIjo0LCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjIyNSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiR2FwIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMzQiLCJXZWVrTm8iOjQsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6MTI1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDM1IiwiV2Vla05vIjo0LCJTdXBwbGllciI6IkNlZGFyIiwiVW5pdHMiOjI1MCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDAzNiIsIldlZWtObyI6NCwiU3VwcGxpZXIiOiJCaXJjaCIsIlVuaXRzIjoxNTAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6IkdhcCJ9LHsiTG90SUQiOiJMMDM3IiwiV2Vla05vIjo0LCJTdXBwbGllciI6IkFzdGVyIiwiVW5pdHMiOjI3NSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6IkdhcCIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwMzgiLCJXZWVrTm8iOjQsIlN1cHBsaWVyIjoiQ2VkYXIiLCJVbml0cyI6MTc1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDM5IiwiV2Vla05vIjo0LCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjMwMCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDA0MCIsIldlZWtObyI6NCwiU3VwcGxpZXIiOiJBc3RlciIsIlVuaXRzIjoyMDAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwNDEiLCJXZWVrTm8iOjUsIlN1cHBsaWVyIjoiQ2VkYXIiLCJVbml0cyI6MTAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDQyIiwiV2Vla05vIjo1LCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjIyNSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDA0MyIsIldlZWtObyI6NSwiU3VwcGxpZXIiOiJBc3RlciIsIlVuaXRzIjoxMjUsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJHYXAiLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDQ0IiwiV2Vla05vIjo1LCJTdXBwbGllciI6IkNlZGFyIiwiVW5pdHMiOjI1MCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiR2FwIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwNDUiLCJXZWVrTm8iOjUsIlN1cHBsaWVyIjoiQmlyY2giLCJVbml0cyI6MTUwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDQ2IiwiV2Vla05vIjo1LCJTdXBwbGllciI6IkFzdGVyIiwiVW5pdHMiOjI3NSwiQ2VydGlmaWNhdGUiOiJHYXAiLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwNDciLCJXZWVrTm8iOjUsIlN1cHBsaWVyIjoiQ2VkYXIiLCJVbml0cyI6MTc1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJHYXAiLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiR2FwIn0seyJMb3RJRCI6IkwwNDgiLCJXZWVrTm8iOjUsIlN1cHBsaWVyIjoiQmlyY2giLCJVbml0cyI6MzAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJHYXAiLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDA0OSIsIldlZWtObyI6NSwiU3VwcGxpZXIiOiJBc3RlciIsIlVuaXRzIjoyMDAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwNTAiLCJXZWVrTm8iOjUsIlN1cHBsaWVyIjoiQ2VkYXIiLCJVbml0cyI6MTAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDUxIiwiV2Vla05vIjo2LCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjIyNSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiR2FwIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwNTIiLCJXZWVrTm8iOjYsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6MTI1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDUzIiwiV2Vla05vIjo2LCJTdXBwbGllciI6IkNlZGFyIiwiVW5pdHMiOjI1MCwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifSx7IkxvdElEIjoiTDA1NCIsIldlZWtObyI6NiwiU3VwcGxpZXIiOiJCaXJjaCIsIlVuaXRzIjoxNTAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwNTUiLCJXZWVrTm8iOjYsIlN1cHBsaWVyIjoiQXN0ZXIiLCJVbml0cyI6Mjc1LCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDU2IiwiV2Vla05vIjo2LCJTdXBwbGllciI6IkNlZGFyIiwiVW5pdHMiOjE3NSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6IkdhcCIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwNTciLCJXZWVrTm8iOjYsIlN1cHBsaWVyIjoiQmlyY2giLCJVbml0cyI6MzAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJHYXAifSx7IkxvdElEIjoiTDA1OCIsIldlZWtObyI6NiwiU3VwcGxpZXIiOiJBc3RlciIsIlVuaXRzIjoyMDAsIkNlcnRpZmljYXRlIjoiT0siLCJUcmFjZSI6Ik9LIiwiV2VsZCI6Ik9LIiwiTWF0ZXJpYWwiOiJPSyIsIkRlYnJpcyI6Ik9LIn0seyJMb3RJRCI6IkwwNTkiLCJXZWVrTm8iOjYsIlN1cHBsaWVyIjoiQ2VkYXIiLCJVbml0cyI6MTAwLCJDZXJ0aWZpY2F0ZSI6Ik9LIiwiVHJhY2UiOiJPSyIsIldlbGQiOiJPSyIsIk1hdGVyaWFsIjoiT0siLCJEZWJyaXMiOiJPSyJ9LHsiTG90SUQiOiJMMDYwIiwiV2Vla05vIjo2LCJTdXBwbGllciI6IkJpcmNoIiwiVW5pdHMiOjIyNSwiQ2VydGlmaWNhdGUiOiJPSyIsIlRyYWNlIjoiT0siLCJXZWxkIjoiT0siLCJNYXRlcmlhbCI6Ik9LIiwiRGVicmlzIjoiT0sifV19\", BinaryEncoding.Base64) else File.Contents(p),",
+          "    input = if accdb then",
+          "        let",
+          "            tables = Access.Database(payload, [CreateNavigationProperties = false]),",
+          "            found = Table.SelectRows(tables, (r) => Record.FieldOrDefault(r, \"Item\", \"\") = \"tbl\" & groupName or Record.FieldOrDefault(r, \"Name\", \"\") = \"tbl\" & groupName)",
+          "        in",
+          "            if Table.IsEmpty(found) then error (\"Missing Access table tbl\" & groupName) else found{0}[Data]",
+          "        else if Text.EndsWith(Text.Lower(p), \".xlsx\") then",
+          "            let",
+          "                sheets = Excel.Workbook(payload, null, true),",
+          "                records = sheets{[Item=\"qd\" & groupName, Kind=\"Table\"]}[Data],",
+          "                selected = Table.SelectRows(records, each List.NonNullCount(Record.ToList(Record.SelectFields(_,cols))) > 0),",
+          "                validated = if groupName = \"Lots\" then",
+          "                    if Table.RowCount(Table.SelectRows(selected, each [Input check] <> \"Ready\")) > 0 then error \"Correct the Lots sheet in Excel, recalculate and save.\" else selected",
+          "                    else if groupName = \"Actions\" then",
+          "                    if Table.RowCount(Table.SelectRows(selected, each [Record check] <> \"Ready\")) > 0 then error \"Correct action inputs in Excel before refreshing.\" else selected",
+          "                    else if groupName = \"Findings\" then",
+          "                    if Table.RowCount(Table.SelectRows(selected, each [Inputs] <> \"Ready\")) > 0 then error \"Correct finding inputs in Excel before refreshing.\" else selected",
+          "                    else if groupName = \"Investigations\" then",
+          "                    if Table.RowCount(Table.SelectRows(selected, each not List.Contains({\"Confirmed\",\"Hypothesis\"},[Cause check]))) > 0 then error \"Correct cause inputs in Excel before refreshing.\" else selected",
+          "                    else selected",
+          "            in validated",
+          "        else Table.FromRecords(Record.Field(Json.Document(payload), groupName), cols, MissingField.UseNull),",
+          "    keep = Table.SelectColumns(input, cols),",
+          "    blanks = Table.ReplaceValue(keep, \"\", null, Replacer.ReplaceValue, cols)",
+          "in",
+          "    blanks"
+        ]
+      }
+    ]
+  }
+}

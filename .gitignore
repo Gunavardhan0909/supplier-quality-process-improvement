@@ -1,0 +1,14 @@
+.DS_Store
+~$*
+__pycache__/
+*.pyc
+*.accdb
+*.laccdb
+*.pbix
+*.pbit
+.pbi/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.zip

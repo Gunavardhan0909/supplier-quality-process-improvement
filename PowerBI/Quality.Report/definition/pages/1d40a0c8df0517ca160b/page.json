@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "1d40a0c8df0517ca160b",
+  "displayName": "01   Supplier lot study",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720
+}
