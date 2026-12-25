@@ -1,0 +1,6 @@
+column_zero_based,discovery_auc,discovery_q,holdout_fail_n,holdout_pass_n,holdout_auc,adjusted_p,result
+59,0.666285,0.00479785,39,905,0.580776,0.43653648,Unconfirmed
+21,0.643634,0.0349763,39,909,0.592155,0.2553683,Unconfirmed
+0,0.374457,0.09068028,39,908,0.562338,0.9349888,Unconfirmed
+477,0.623662,0.09068028,39,905,0.549851,1,Unconfirmed
+205,0.622171,0.09068028,39,905,0.547514,1,Unconfirmed

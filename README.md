@@ -8,6 +8,12 @@ A certificate and a matching lot number can both be present while the supplier鈥
 
 [Read the six-page case study](Supplier_Quality_Case_Study.pdf) 路 [Download Excel](Supplier_Quality.xlsx?raw=true) 路 [Follow a worked example](GUIDE.md) 路 [Reproduce the numbers](docs/Methods.md)
 
+## How do we know a correction worked?
+
+A failed retest reopens the finding and puts the action in a follow-up queue. A later pass can close the finding while preserving the failed check. [Run the SQLite example](GUIDE.md#when-a-corrective-action-fails-a-retest) or [inspect the review rules](Database/verification.sql). The Office examples retain the original snapshot.
+
+**Separate manufacturing study** 路 [Would two signals justify screening semiconductor parts?](manufacturing/README.md) I tested 420 measurements against actual pass/fail results from 1,567 UCI SECOM records. Neither leading signal held up on later records. The study explains why I would keep the existing test and request measurement definitions before changing inspection.
+
 ## What changed the decision
 
 The three options use the same 60 simulated files. Every row represents one lot, regardless of its size or number of missing records.
