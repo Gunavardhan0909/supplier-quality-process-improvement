@@ -93,3 +93,21 @@ The Excel workbook was opened in Excel for Mac. Recalculation tests on a reopene
 ## Further reading
 
 [ISO 9001 Auditing Practices Group guidance](https://www.iso.org/files/live/sites/tc176sc2/files/documents/ISO%209001%20Auditing%20Practices%20Group%20docs/Auditing%20General/APG-DocumentNonconformity2015.pdf) · [NIST exact binomial limits](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbici.htm) · [Power BI project format](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview) · [Excel connector](https://learn.microsoft.com/en-us/powerquery-m/excel-workbook)
+
+## When a corrective action fails a retest
+
+Run these commands from the repository root with Python 3.12. The demonstration reads the published SQLite database into memory. It leaves the original files intact.
+
+~~~sh
+python3 Database/build.py
+python3 Database/demo_review.py
+python3 Database/test_verification.py
+~~~
+
+1. Follow action CA01 on finding NC01. The original repeat-code check passed. The [migration file](Data/ReviewOutcomes.csv) explicitly identifies the three historical passes and the builder reconciles their reviewers, dates and evidence with the register.
+2. A new challenge file exposes a missed code. A reviewer other than the owner records a failure, the evidence and a follow-up date. The action becomes Reopened, the finding opens and the item appears in qReopened. Use this queue to assign follow-up.
+3. After correction, the reviewer adds a passing retest. The action leaves the queue. NC01 closes because all its actions now meet the closure rule. The failed review remains in tblReviewEvents.
+
+The [review rules](Database/verification.sql) reject an owner approving their own action, missing evidence, backdated events and direct edits to completed reviews. Always enable foreign keys on a new SQLite connection. Structured outcomes determine state. A person still has to judge the supporting evidence and authorize the decision.
+
+This extension runs in SQLite. The Excel, Access and Power BI examples still show the original case. They do not synchronize with the event log. Production use would require authenticated reviewer identities, permission controls, change records, backups and an approved procedure.

@@ -33,7 +33,7 @@ RULES = {
                     AND VerifiedOn IS NULL AND Effectiveness IS NULL)
                 OR (CompletedOn IS NOT NULL AND CompletedOn>=AssignedOn AND Evidence IS NOT NULL
                     AND ReviewerID IS NOT NULL AND ((Stage='Awaiting review' AND VerifiedOn IS NULL
-                    AND Effectiveness IS NULL) OR (Stage='Verified' AND VerifiedOn IS NOT NULL
+                    AND Effectiveness IS NULL) OR (Stage IN ('Verified','Reopened') AND VerifiedOn IS NOT NULL
                     AND VerifiedOn>=CompletedOn AND Effectiveness IS NOT NULL)))"""],
 }
 
@@ -103,10 +103,17 @@ def migrate(db, register):
                             "CAST(julianday(s.ReviewDate)-julianday(a.TargetDate) AS INTEGER)")
         db.execute(f'CREATE VIEW {path.stem} AS ' + stmt)
     db.executescript((ROOT / 'Database/analysis.sql').read_text(encoding='utf8'))
+    db.executescript((ROOT / 'Database/verification.sql').read_text(encoding='utf8'))
+    expected = set(db.execute("SELECT ActionID, ReviewerID, VerifiedOn, 'Pass', Effectiveness FROM tblActions WHERE Stage='Verified'"))
+    events = [tuple(r[k] for k in ('ActionID','ReviewerID','ReviewedOn','Outcome','Evidence'))
+              for r in read_csv('ReviewOutcomes.csv')]
+    require(len(events) == len(expected) and set(events) == expected, 'Unreconciled historical verification')
+    db.executemany('INSERT INTO tblReviewEvents(ActionID,ReviewerID,ReviewedOn,Outcome,Evidence) VALUES(?,?,?,?,?)', events)
+    db.commit()
     for (name,) in db.execute("SELECT name FROM sqlite_master WHERE type='view'"):
         db.execute('SELECT * FROM ' + name).fetchall()
     require(db.execute('PRAGMA integrity_check').fetchone() == ('ok',), 'Database integrity')
-    print('PASS  127 records across 8 registers, 1 model bridge, 18 executable views')
+    print('PASS  127 records across 8 registers, 1 model bridge, 3 migrated reviews, 19 views')
 
 
 def validate_data(db, data):

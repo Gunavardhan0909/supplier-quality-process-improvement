@@ -1,0 +1,4 @@
+ActionID,ReviewerID,ReviewedOn,Outcome,Evidence
+CA01,P01,2026-10-28,Pass,Both repeat codes detected in the original 12 US notices.
+CA02,P01,2026-11-05,Pass,The sample expansion retains its parent ID after import.
+CA06,P01,2026-12-08,Pass,Five out of five sample returns are visible in the quality queue.
