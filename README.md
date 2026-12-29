@@ -8,6 +8,8 @@ A certificate and a matching lot number can both be present while the supplier鈥
 
 [Read the six-page case study](Supplier_Quality_Case_Study.pdf) 路 [Download Excel](Supplier_Quality.xlsx?raw=true) 路 [Follow a worked example](GUIDE.md) 路 [Reproduce the numbers](docs/Methods.md)
 
+[Follow the versions and check a pilot](VERSIONS.md) 路 [Download the blank pilot sheet](Data/PilotTemplate.csv)
+
 ## Related manufacturing project
 
 [Injection molding quality and continuous improvement](molding/README.md) uses a separate experiment with 7,861 workpieces. It includes an 8D investigation, an independent replay and a two-page Power BI project. No receiving lot is linked to a molded part.

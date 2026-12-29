@@ -20,3 +20,17 @@ What if the same files arrive in a different order? Randomly permuting all 60 fi
 python Database/arrival_risk.py
 python Database/test_arrival_risk.py
 ~~~
+
+## v2.1 · What would justify a recommendation after the pilot?
+
+[Capacity stress test](https://github.com/Gunavardhan0909/supplier-quality-process-improvement/tree/d0c44f4) · [Blank data sheet](Data/PilotTemplate.csv) · [Local evaluator](Database/pilot_check.py)
+
+The original simulated hold counts use the same fields to define the rule and completeness. A zero miss count in those rows cannot validate the rule on new evidence. The new evaluator uses independent manual confirmation and accounts for unnecessary holds separately.
+
+1. Agree on one rule version, sampling frame, independence unit, sample size, stopping rules and an acceptable unnecessary-hold fraction before seeing results. Select cases independently of the screen. Predefine how to sample both exceptions and complete files. Use the [work instruction](GUIDE.md#work-instruction-sq-06-for-the-pilot).
+2. Keep a working copy of PilotTemplate.csv outside Git. The screener records Hold or Review before unblinding the reviewer’s Gap or Complete judgment. Enter case, group, operator, reviewer and evidence codes only. Use one representative observation per independent group and a positive review time in minutes. The software rejects repeated groups but cannot establish independence.
+3. Run **python Database/pilot_check.py /path/to/observations.csv --hold-limit 0.10**. The 10% limit is an example. Use the preapproved fraction. This local tool reads a file, uses temporary SQLite tables and prints a summary.
+4. A gap advanced to Review stops the exercise. Investigate, revise and begin a fresh version. At a fixed sample size with zero misses in n independent representative gaps the exact one-sided 95% upper bound is 1 − (0.05)^(1/n). It falls below 5% at 59 gaps. Complete files never contribute to this denominator. Avoid repeated decisions on a growing sample.
+5. Check the observed unnecessary holds among complete files against the plan. This observed fraction is descriptive. Review the sample size, uncertainty, cost and sampling plan with a responsible person before drawing conclusions. No result authorizes product release.
+
+Run **python Database/test_pilot_check.py**. The synthetic tests exercise both sides of the 58/59 boundary, missing evidence, duplicate groups, reviewer conflicts and the stop rule. The template is empty because no field run has taken place.
