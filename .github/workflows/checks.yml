@@ -24,4 +24,7 @@ jobs:
       - run: python molding/test_shadow.py
       - run: python molding/report.py
       - run: python molding/test_report.py
+      - run: python Database/arrival_risk.py
+      - run: python Database/test_arrival_risk.py
+      - run: git diff --exit-code -- Data/ArrivalRisk.csv
       - run: git diff --exit-code -- molding/results/*.csv

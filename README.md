@@ -4,7 +4,7 @@
 
 A certificate and a matching lot number can both be present while the supplier’s process records are incomplete. In a simulation of **60 incoming lots**, the two existing checks held six files. Three more checks flagged **17 additional files covering 3,325 units**.
 
-**Recommendation** — Pilot all five checks alongside the existing process. Reserve 110 extra minutes a week under the base assumptions, then replace the estimates with measured time. A hold means someone needs to investigate a document gap. It says nothing conclusive about the physical condition of a unit.
+**Recommendation** — Pilot all five checks alongside the existing process. The workbook’s 110 minutes clears the example sequence. [Reordering those same files](VERSIONS.md) shows that only 44.76% of random placements avoid weekly spillover at that budget. Test access to 40 additional minutes, then replace the assumptions with observed timing. A hold means someone needs to investigate a document gap. It says nothing conclusive about the physical condition of a unit.
 
 [Read the six-page case study](Supplier_Quality_Case_Study.pdf) · [Download Excel](Supplier_Quality.xlsx?raw=true) · [Follow a worked example](GUIDE.md) · [Reproduce the numbers](docs/Methods.md)
 
