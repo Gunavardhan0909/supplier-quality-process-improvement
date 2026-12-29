@@ -17,3 +17,4 @@ jobs:
       - run: python Database/test_verification.py
       - run: python manufacturing/yield_review.py
       - run: python manufacturing/test_yield.py
+      - run: python molding/test_load.py
