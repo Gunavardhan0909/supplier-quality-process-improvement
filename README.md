@@ -8,6 +8,10 @@ A certificate and a matching lot number can both be present while the supplier�
 
 [Read the six-page case study](Supplier_Quality_Case_Study.pdf) · [Download Excel](Supplier_Quality.xlsx?raw=true) · [Follow a worked example](GUIDE.md) · [Reproduce the numbers](docs/Methods.md)
 
+## Related manufacturing project
+
+[Injection molding quality and continuous improvement](molding/README.md) uses a separate experiment with 7,861 workpieces. It includes an 8D investigation, an independent replay and a two-page Power BI project. No receiving lot is linked to a molded part.
+
 ## How do we know a correction worked?
 
 A failed retest reopens the finding and puts the action in a follow-up queue. A later pass can close the finding while preserving the failed check. [Run the SQLite example](GUIDE.md#when-a-corrective-action-fails-a-retest) or [inspect the review rules](Database/verification.sql). The Office examples retain the original snapshot.

@@ -2,6 +2,28 @@
 
 **When should an injection molding team investigate a missing weight?** The process engineer needs a reliable weight trend. The quality lead needs a manageable list of traceable exceptions. Treating zeros as measured weights can make a recording gap look like a change in the parts.
 
+## v1.0 · Test the proposed response
+
+The [one-cycle replay](shadow.py) opens **76 cases**, escalates four and agrees with SQL on **all 2,853 affected IDs**. The source contains repeated experimental conditions and no adjudicated defect labels. Keep this as a parallel review exercise while the reason for zeros is unresolved.
+
+[Open the 8D investigation and pilot plan](8D.md) · [Power BI project and checks](PowerBI) · [Blank pilot log](pilot.csv) · [View the case register](results/cases.csv)
+
+| Stage | What changed | Inspect |
+|---|---|---|
+| [v0.1](https://github.com/Gunavardhan0909/supplier-quality-process-improvement/tree/bed8a08/molding) | Identify the reporting problem and preserve source rows in SQLite. | [Collection](collect.py) and [schema](schema.sql) |
+| [v0.2](https://github.com/Gunavardhan0909/supplier-quality-process-improvement/tree/d5fdd09/molding) | Reconstruct episodes and test weight stability within one condition. | [Window functions](monitor.sql) and [review plot](results/weight.png) |
+| v1.0 | Test first-cycle handling without future information, assign follow-up and build two Power BI pages. | [Replay tests](test_shadow.py) and [report tests](test_report.py) |
+
+To reproduce the full project, run these commands inside this folder. The stored CSV extract makes the build independent of the large experiment archive.
+
+~~~sh
+python load.py
+python monitor.py
+python shadow.py
+python report.py
+python -m unittest discover -v
+~~~
+
 ## v0.2 · Would one case per uninterrupted run work?
 
 **Pilot the grouped queue alongside the existing review.** Open at the first zero. Link consecutive zeros only when the date, condition and lower workpiece sequence agree. Escalate on the third. A positive weight ends a run, but only a reviewer can close a case.

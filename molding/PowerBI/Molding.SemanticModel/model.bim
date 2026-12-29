@@ -1,0 +1,300 @@
+{
+  "name": "Molding",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Runs",
+        "columns": [
+          {
+            "name": "condition",
+            "sourceColumn": "condition",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cycles",
+            "sourceColumn": "cycles",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zero_count",
+            "sourceColumn": "zero_count",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "missing_traces",
+            "sourceColumn": "missing_traces",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "both_flags",
+            "sourceColumn": "both_flags",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "positives",
+            "sourceColumn": "positives",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "positive_mean",
+            "sourceColumn": "positive_mean",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total cycles",
+            "expression": "SUM(Runs[cycles])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Zero weights",
+            "expression": "SUM(Runs[zero_count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unresolved share",
+            "expression": "DIVIDE([Zero weights],[Total cycles])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Missing traces",
+            "expression": "SUM(Runs[missing_traces])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Runs",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Data = Text.Combine({\"H4sIAAAAAAACE7WY3Y7bOAyF3yXXA0MkRVHqqxQLI3U9Uy+SeJB4uugu+u51AuzWsrn6Gbd3iRHEH8jDwyN9/OfQjZfPwzSMl8OHw7V/7q/9petbYw9Ph+5bd+pvhw/gjDwd/u6vY9uNb5fp3yfn4XYbLi/tdD12P3/3aZy+tM+n48t/T17H2/yGr/efmJ/f2nN/nF96eTudvj/9LwcuOYDtiuPxZMPxeBpxPJ5Uc3TjeHr88XDuW+QFClpYkZgtB64gIgIk2DB424TgiNYcw+XPvrt/br/2p7Ebpm+tIdPCsjaeY6Cg1SUG8hEQiNOA0ANxokG0gBBHMYTXRBJDuAhCmDUItjasGc7j6XM79efX/nqc3q5965YNCiYmUeTKqfZ40jjIhAIQXoIArUjcloRiEhP3Ba1eEs+cRbERiqxQWGlPEsWp3RERT1kUMqmq2FoUVNUa2Lv0FEtkKCGmoNregELBDWIQSmP4JQZCFgPTGF7FCGRljfFyOt5u7fPwqb/Or7tM/WVqIWoN5GkgNTpgtjRiGjvTYIGzzSpd0Kwdv7Y0rLgsNeKtwYSpLafGsskjJLVqrWhadUKyac/tr2Hqvtz/+3Uc5tYgxjYvecWubR6LbJ4xQFKy0fz6VU2wcnxFFSxZtlwiWIwEa/Mw6SkmRbDSsABgEU3s925faYAUv4dmjlLIObXAkoRhH4gN6goUY1xWtVF/DO+siFGXMVq7XTtrkki1jFkQkzQTo5rJbGw2y4EJU8NKh2XccmATvNjM8nPR1lmNDVRW47E9la0DjmzR1onGBkOWJhOTlCGmJlBwJTBxOnE2C8PpoERaaeaSC5SE+3iOMQsDtSvQNvMCDCXr2ESzzLyvS6xmWWLPtoSFTcLf4BdMs20ASEpYIFKMkyxLMqY4pzmLD+x8CUtcF7OPRfP9mYX9NtMuIhNUWgu+w1oYCX1BYsI6lUC9SpAYs54f2a0N+9Rqva5W3mbI2PNDtIpXjTG1nm+MGtyMA1dkJktjcyELkzQTF/QLC6FQeIOCibExtScN3U5EuKgy0anHhn1t0qObQeeLLD+kLL+WRbvRmfey2G2c1awNfndd7hnBU8H9BSfOP7UgXh0j4wmyJ0JY3rjdXWFXQbyeDZiz7gY2kWhNrcvquWDuS8hyLF1WZF89RD2pEwlmzzwgdWbyjmxCRhizHP63c6DPlwNt3dy+4ygKTnyewyfCQHU51ChtHM+HjD9+AI79DRJNGQAA\"}),",
+                "  Rows = Json.Document(Binary.Decompress(Binary.FromText(Data, BinaryEncoding.Base64), Compression.GZip)),",
+                "  Typed = Table.TransformColumnTypes(Table.FromRecords(Rows), {{\"condition\", type text}, {\"cycles\", Int64.Type}, {\"zero_count\", Int64.Type}, {\"missing_traces\", Int64.Type}, {\"both_flags\", Int64.Type}, {\"positives\", Int64.Type}, {\"positive_mean\", type number}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Alerts",
+        "columns": [
+          {
+            "name": "case_id",
+            "sourceColumn": "case_id",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day",
+            "sourceColumn": "day",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "condition",
+            "sourceColumn": "condition",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_cycle",
+            "sourceColumn": "first_cycle",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "last_cycle",
+            "sourceColumn": "last_cycle",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zero_count",
+            "sourceColumn": "zero_count",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "missing_traces",
+            "sourceColumn": "missing_traces",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "escalate_at",
+            "sourceColumn": "escalate_at",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Review cases",
+            "expression": "COUNTROWS(Alerts)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Escalated cases",
+            "expression": "COUNT(Alerts[escalate_at])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Linked rows",
+            "expression": "SUM(Alerts[zero_count])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Alerts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Data = Text.Combine({\"H4sIAAAAAAACE63a227jNhAG4HfRtRfg+ZBXWRSCV2FSLRwpsJUu0qLvXom6if7xwpVm7nb/xM4HHjSkyO//NN35Vtr+uXnSp+b5/Nk8NUYZ902Fb8o3p6Ybh+d+6sdh/sG1vJRrGbrSKj3/6KW/3qa2++wuZf60PzWX8/b/f5fr2HbjxzDVb3/rb7d+eG2n67krt+ZJnZpy686X81Ta8/wrw8fl8u/pi8gQUQBRN46X+pX9W2mNJ6hsQbUEXJblsoyCxjIqbFnmAMuxWdiHRqITPZvlDLCWgMsKO1mBsBKykgAr7mRFZNmst6wacFmJy3IxbFk14LIym5WRlQVYWu10JXR5nbcubxT/CaE125UcuJaA3V47H/RWoSt6GPU1YLss15UUuGrAdrEf9UmjS0u4PN8V0CUxHwPblbC9kkR7Rb4roSsJuBLXlXHc5/8x7vVDF33eR3C9jZfndipv7+V6nj6u9+ZkNvBsrQF7rapEbBZtVsKmRWxBgS0oAZsRseFiLEssxozdb3N0E6ID4NaErXNCOkd0AjXdeBGd0airCVsXZHSkZ41Iz0YZXcQ9eU3YurRf56nOKihda8LWZRmdIzonoLNKRuexZ2vC1mkZXYyoWxK2zsjoskJdFqhj1oronEZdTdi6A7Ui3NEZnBU1Yeu8jM5p1DmBVboNQjpPdBJzNsroIunZmPlvHGyS0WXSdlmi7bKIzuNmZ024ux1HaoVWoHud/+qtfel/lOv8l4apDNOdxbH2BhdRNeE2n9OHgHde0wcy+mrCBhopYMR30GvCBtpjQNrFidSNJFE3nJMCkp2tFtnaOn8IqO8cFQV8xtSEDQzHgIoeGmU8cKgJGxilgFojsCZsYBID4lu8NWE/qEkZ0RqAt1/91P25fOv72C8TxLT6Do+0X7IPa7B5eACnZHj0HE7kIM7r/TzatTbCSe+asHFGAudUxBNMJbAh8nY3jj73TMADwzkx/JWfd0dGnaGnrCrjMasSqBve7+fRI+CssWNrwsaF3Ti66rMKcWvCxkURHC4H1oSNS/txZMxZrWAxNSf64ZR4WCc8rRMGcP3ws3TLv9u/ymXs+umzVVbRh/EMMoQI7ZcoMQFx/pDb3opQgsRMWlHiRUvQh4iejkFLurkmbKA5AtR3JonLsG9bEzbQHgLeaUGP77/XhA10h4CRAgOeJ68JG+jFgAbHYDASYzCIAS2OwZqwgfHQLKaLK5sMdnFN2MB0CEgXWDbhxnJN2MDH1eTLfU1a5MjVAa/I21K9rOJInavpto6krLbX2Ggdsb/HWXLNSOFeY05g7RKoLABr/tC2vEXNZAWLrCCwy4iGx3J4m2dN2Cy7h+XoXTG85hopKywbITLCarrtyqTiFkdrhPs9jszKGPFq8Jqw28zzWMnBunhN2KzAZAW8X1eTI6w//gN6FsLMdC4AAA==\"}),",
+                "  Rows = Json.Document(Binary.Decompress(Binary.FromText(Data, BinaryEncoding.Base64), Compression.GZip)),",
+                "  Typed = Table.TransformColumnTypes(Table.FromRecords(Rows), {{\"case_id\", Int64.Type}, {\"day\", type text}, {\"condition\", type text}, {\"first_cycle\", Int64.Type}, {\"last_cycle\", Int64.Type}, {\"zero_count\", Int64.Type}, {\"missing_traces\", Int64.Type}, {\"escalate_at\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Weights",
+        "columns": [
+          {
+            "name": "cycle",
+            "sourceColumn": "cycle",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "phase",
+            "sourceColumn": "phase",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weight",
+            "sourceColumn": "weight",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "center",
+            "sourceColumn": "center",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lcl",
+            "sourceColumn": "lcl",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ucl",
+            "sourceColumn": "ucl",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "sourceColumn": "status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Readings",
+            "expression": "COUNT(Weights[weight])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Signals",
+            "expression": "CALCULATE(COUNTROWS(Weights),KEEPFILTERS(Weights[status]=\"Signal\"))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unknowns",
+            "expression": "CALCULATE(COUNTROWS(Weights),KEEPFILTERS(Weights[status]=\"Unknown\"))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Signal share",
+            "expression": "DIVIDE([Signals],[Readings])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Reading",
+            "expression": "SELECTEDVALUE(Weights[weight])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Lower limit",
+            "expression": "SELECTEDVALUE(Weights[lcl])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Upper limit",
+            "expression": "SELECTEDVALUE(Weights[ucl])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Average",
+            "expression": "SELECTEDVALUE(Weights[center])",
+            "formatString": "0.000"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Weights",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Data = Text.Combine({\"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\"}),",
+                "  Rows = Json.Document(Binary.Decompress(Binary.FromText(Data, BinaryEncoding.Base64), Compression.GZip)),",
+                "  Typed = Table.TransformColumnTypes(Table.FromRecords(Rows), {{\"cycle\", Int64.Type}, {\"phase\", type text}, {\"weight\", type number}, {\"center\", type number}, {\"lcl\", type number}, {\"ucl\", type number}, {\"status\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "571a05a0-c4ee-48b8-99c7-3a8c4bc72556",
+        "fromTable": "Alerts",
+        "fromColumn": "condition",
+        "toTable": "Runs",
+        "toColumn": "condition",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

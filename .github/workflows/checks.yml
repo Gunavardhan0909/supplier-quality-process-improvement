@@ -20,4 +20,8 @@ jobs:
       - run: python molding/test_load.py
       - run: python molding/monitor.py
       - run: python molding/test_monitor.py
+      - run: python molding/shadow.py
+      - run: python molding/test_shadow.py
+      - run: python molding/report.py
+      - run: python molding/test_report.py
       - run: git diff --exit-code -- molding/results/*.csv
