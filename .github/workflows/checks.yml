@@ -18,3 +18,6 @@ jobs:
       - run: python manufacturing/yield_review.py
       - run: python manufacturing/test_yield.py
       - run: python molding/test_load.py
+      - run: python molding/monitor.py
+      - run: python molding/test_monitor.py
+      - run: git diff --exit-code -- molding/results/*.csv

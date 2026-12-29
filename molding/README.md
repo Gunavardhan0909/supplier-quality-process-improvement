@@ -2,6 +2,30 @@
 
 **When should an injection molding team investigate a missing weight?** The process engineer needs a reliable weight trend. The quality lead needs a manageable list of traceable exceptions. Treating zeros as measured weights can make a recording gap look like a change in the parts.
 
+## v0.2 · Would one case per uninterrupted run work?
+
+**Pilot the grouped queue alongside the existing review.** Open at the first zero. Link consecutive zeros only when the date, condition and lower workpiece sequence agree. Escalate on the third. A positive weight ends a run, but only a reviewer can close a case.
+
+| Historical period | Cycles | One case per zero | Grouped cases | Runs reaching three |
+|---|---:|---:|---:|---:|
+| June 5–11 | 3,101 | 64 | 58 | 0 |
+| June 12–14 | 4,760 | 2,789 | 18 | 4 |
+| Total | 7,861 | 2,853 | 76 | 4 |
+
+[Open the case log](results/cases.csv) · [Compare conditions](results/conditions.csv) · [Inspect the SQL](monitor.sql)
+
+The apparent reduction is concentrated in two unusual conditions. Removing just those conditions leaves 92 flagged cycles in 74 cases. Waiting for three consecutive zeros before opening a case would leave 78 flagged cycles without a case. Retain the first-cycle trigger. This retrospective exercise counts hypothetical openings. It cannot measure time saved, product quality or the number of distinct physical causes.
+
+### Is the measured process stable enough to set limits?
+
+![Weight readings on reference 03 against provisional control limits](results/weight.png)
+
+Use only reference 03 to avoid combining intentionally different conditions. The first 250 cycle IDs give 243 positive measurements and seven unknowns. Estimate sigma from the mean absolute difference of consecutive positive weights divided by 1.128. Never span a missing reading. Freeze the early mean (84.5523) and three-sigma limits (84.4877 to 84.6169). See the [NIST individuals chart method](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm).
+
+Thirteen readings in the fitting period cross the limits. Of 512 positive readings in the later period, cycles 5295, 5296, 5442 and 5698 cross them. One later reading is unknown. Serial dependence and early drift can distort these limits. The baseline warrants investigation. Keep the limits provisional. The experiment supplies no approved tolerance or stable baseline for a capability claim.
+
+Run **python monitor.py** then **python test_monitor.py** in this directory. [Every point](results/reference_chart.csv) can be checked against the source. To redraw the optional chart install Matplotlib and run **python figure.py**.
+
 ## v0.1 · Collect, reconcile and load
 
 The experiment covers 7,861 lower workpieces under 47 labeled conditions across eight dates. There are 5,008 positive weights and 2,853 zeros. The raw mean is 53.341 in the source units. The positive-only mean is 83.729. Neither pooled mean is a target because the experiment deliberately varied process conditions.
